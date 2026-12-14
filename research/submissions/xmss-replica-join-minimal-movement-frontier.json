@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "XMSS signer replica join: exact minimal leaf movement floor(N/(n+1)), equality iff no old-to-old moves",
+  "claim": "For stateful hash-based signing (XMSS/LMS style) with N leaves allocated to signer replicas, Contribution.result proves in core Lean (imports []) for every n>=1 and every N: if leaves are allocated to n replicas before a replica joins and to n+1 replicas after (old replicas keep indices, joining replica is index n), both allocations are balanced (replica loads differ by at most one), then at least N/(n+1) leaves (integer division) change replica. Equality holds iff the joining replica receives exactly N/(n+1) leaves and no leaf moves between two old replicas. The bound is sharp for every n,N: f(i)=i%n before and g(i)=n if i%(n+1)=n else i%n after are both balanced and move exactly N/(n+1) leaves, all to the joining replica. The 5-tuple (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is unchanged by this result: it prices signer-side leaf reallocation on replica join, not signature size or verification, and uses no FORS predicate.",
+  "novelty": "Credited parallel-signer results price static partitions (authentication-path update cost, dyadic subtree allocation), lease uniqueness under rollback, and hot-standby failover lag. None quantifies reallocation movement when the replica count itself changes under a balance constraint. This bundle gives the exact integer movement floor for replica join, the iff classification of minimizers (joining replica gets exactly the floor and zero old-to-old movement), and an explicit sharp allocation pair for all n,N, in one self-contained core-Lean theorem.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/post-quantum-signatures credited pr-1031 xmss-parallel-signers-auth-path-cost (P parallel signers, dyadic partition optimal)",
+      "relationship": "Static partition of a fixed tree among a fixed number P of signers minimizing auth-path update cost. This result instead varies the replica count n to n+1 and prices leaf movement under balance, with minimizer classification; no auth-path cost is claimed."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures credited pr-1375 xmss-dyadic-subtree-allocation-frontier (Kraft sum, demand rounding, fragmentation)",
+      "relationship": "Static dyadic-block allocation to multiple signers with rounded demands. Here allocations are arbitrary balanced assignments (no dyadic-block restriction) and the frontier is movement on replica join, not Kraft feasibility or fragmentation."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures credited pr-840 xmss-parallel-lease-watermark-rollback and pr-465 parallel leaf reservations",
+      "relationship": "Lease/reservation uniqueness and watermark caps under rollback and worker loss. This result assumes no rollback and instead lower-bounds and classifies balanced reallocation movement when a replica is added."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures credited pr-1313 xmss-hot-standby-failover-lag-frontier",
+      "relationship": "Failover resume offset versus sync lag: reuse/waste frontier for a standby taking over. Here a new replica joins a balanced pool and the exact minimum number of leaves that must change owner is classified; no lag or reuse claim is made."
+    }
+  ],
+  "research_direction": "Stateful hash-based signer operations: exact leaf-allocation frontiers for parallel XMSS/LMS signer replicas under balance, join/leave, and movement costs.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched 2026-12-14: research branch research/submissions (709 slugs), credited ledger via pnp list (709 credited of 973 records, claims searched), and GitHub open+merged PR titles base research (590 open, 710 merged of 1591 PRs). Keywords consistent hashing, rendezvous, remap, rebalancing, reallocation, replica join, movement: no matching slug, credited claim, or PR title; closest credited work is static parallel-signer partition, dyadic allocation, leases, and failover lag, distinguished in prior_art. The theorem and sharp construction were derived and formalized for this bundle; no external source is transcribed."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/xmss-replica-join-minimal-movement-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/xmss-replica-join-minimal-movement-frontier.json --lean. Locally: Lean 4.36.0 core, imports [], lean --trust=0 exits 0, axioms exactly propext, Classical.choice, Quot.sound, no sorry/native_decide/bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2D6BDce3D4d0Dd07e9A4680180B24F7eD887116a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived the exact minimal-movement frontier and equality classification, constructed the sharp balanced allocation pair, and formalized the complete proof in core Lean 4.36.0 with imports [] and no dependencies; prior-art search over research slugs, credited ledger claims, and open/merged PR titles as documented in provenance."
+  },
+  "limitations": "Abstract allocation model only: leaves are indices 0..N-1, allocations are arbitrary functions to replica indices, balance means loads differ by at most one, and movement counts leaves whose replica index changes on join from n to n+1 replicas. It does not model dyadic-block ownership, auth-path update cost, lease/rollback safety, failover lag, signature bytes, verifier hashes, gas, or any FORS/PORS security predicate, and it is not a cryptographic security reduction. Replica removal, weighted replicas, and online arrival order are outside this statement."
+}
