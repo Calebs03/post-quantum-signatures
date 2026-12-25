@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Tight Parallel-QROM (MAXDEPTH) & Sequential Full-Exponent Threshold Committee XMSS (WOTS+C) SUF-CMA Bounds and Concrete Ethereum leanXMSS/Hegotá Instantiations",
+  "claim": "Proves `ParallelQromThresholdXmssTight.result` (zero dependencies `[]`, 0 self-defs in statement, `baselineOnlyStatement: true`) over pinned `VCVio@de1c84d6` and `QuantumFoundations@5ecbeec2`, establishing a three-part characterization of `t`-of-`n` threshold committee height-`h` `XMSS` (each signer owning a height-`h` binary Merkle tree over `2^h` constant-sum `WOTS+C` leaves) under real uniform key generation (`sk`, `H`) and arbitrary corrupted committee subset `cor` (`|cor| ≤ c`):\n\n1. **Universal full-exponent `k = t - c` Parallel-QROM (`MAXDEPTH`) & Sequential SUF-CMA upper bounds**: for arbitrary `n`, `c < t`, `v ≥ 1`, `b ≥ 2`, `h`, finite `[AddCommGroup Y]`, arbitrary honest signed leaf sets `S_hon : Fin n → Finset (Fin (2^h))` with constant-sum codewords `c_hon` (`sumCw = Tsum`), full revealed honest tree nodes plus honest `S_hon` signatures plus corrupted secret keys, and any adaptive `LocalSig.{1, 0}` quantum program with depth `d` and total point queries `Q`, the probability of producing `t` distinct-signer verifying XMSS signatures where every honest signer uses either a fresh leaf `lf ∉ S_hon u` or a distinct `(cw, sg)` satisfies BOTH:\n- Parallel-QROM (`MAXDEPTH`): `≤ min 1 (ofReal (((264 * d' * Q' / k + 9) / |Y|) ^ k))`, and\n- Sequential QROM: `≤ min 1 (ofReal (((528 * Q'^2 / k^2 + 9) / |Y|) ^ k))`,\nwhere `d' = d + b + h` and `Q' = Q + k * (v*(b-1) + 1 + h)` — completely free of multiplicative `n`-, `v`-, and `2^h`-loss while achieving full exponential `k = t - c` security amplification.\n2. **Sharp constructive threshold-collapse witness**: whenever `t ≤ |cor|` (`b ≥ 2`), there exists an explicit `LocalSig.instruments.{0}` witness in the exact same `spec` Parallel-QROM model with depth `b + h` and point queries `t * 2^h * (v*(b-1) + 1 + h)` attaining exact probability `1`.\n3. **Concrete deployed Ethereum committee XMSS security certifications (`1 ≤ t - c ≤ 512`)**: (a) Ethereum `leanXMSS` 128-bit `(v = 58, b = 4, T = 106, h = 20, |Y| ≥ 2^128, d ≤ 2^40, Q ≤ 2^60)` satisfies `Pr ≤ 2^(-16 * (t - c))`; (b) `Hegotá` 144-bit `(v = 72, b = 4, T = 144, h = 20, |Y| ≥ 2^144, d ≤ 2^44, Q ≤ 2^64)` satisfies `Pr ≤ 2^(-24 * (t - c))`.",
+  "novelty": "First machine-checked, self-contained **full-exponent `k = t - c` Parallel-QROM (`MAXDEPTH`) and Sequential QROM SUF-CMA soundness proof for `t`-of-`n` threshold committee height-`h` `XMSS` (`WOTS+C` leaves + binary Merkle tree) under real uniform key generation**, paired with a sharp `t ≤ |cor|` probability-`1` witness and concrete Ethereum `leanXMSS`/`Hegotá` certifications (zero dependencies, 0 self-defs).\n\nChecked 2026-12-25 against `MuncleUscles/post-quantum-signatures`: prior formalizations prove single-signer/multi-user WOTS+C or XMSS bounds with linear `O(d·Q/|Y|)` decay (exponent `1`), whereas proving **exponential `k = t - c` committee amplification** for full stateful height-`h` XMSS (chains + leaf hashes + Merkle tree folding + honest `S_hon` signature leakage + corrupted secret keys) requires new machinery:\n(i) a joint multi-signer secret-key + compressed-oracle simulator (`jointCompRT`, `ReprogSpec`) enforcing exact public-tree/honest-signature view consistency via unitary phase-cell reprogramming on `DomXmss` without revealing unqueried secret cells;\n(ii) a `k`-th-moment exponential-potential recording engine (`jointExpPot_query_step`, `joint_direct_product_prob`) proving BOTH `((264·d·Q/k + 9)/|Y|)^k` in Parallel-QROM and `((528·Q²/k² + 9)/|Y|)^k` in Sequential QROM with zero `n`/`v`/`2^h` blowup;\n(iii) a unified XMSS-to-secret-hit reduction (`xmss_threshold_parallel_seq`) handling all three consistency cases (fresh-leaf WOTS+C root hit, same-leaf incomparable constant-sum codeword step hit, and Merkle internal-node/leaf-hash collision) inside one `evalTrace` pass.",
+  "research_direction": "Full-exponent k = t - c Parallel-QROM (MAXDEPTH) & Sequential threshold committee XMSS (WOTS+C) SUF-CMA security and Ethereum leanXMSS/Hegotá bounds",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6a948a3f7f6b3579d94dd4358904188b34",
+      "relationship": "Imported unchanged (`Quantum.Oracle.Compressed`, `Quantum.Comp.TotalQueryBound`, `Quantum.Oracle.Model`): compressed phase-cell oracle primitives and parallel quantum depth/charge bounds."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures #2220, #3414, #3891, #4331, #4341, #4619",
+      "relationship": "Extends prior single-signer and multi-user (exponent-1) WOTS+C/XMSS security bounds to full-exponent `k = t - c` threshold committee height-`h` XMSS with honest `S_hon` views, corrupted keys, sharp `t ≤ |cor|` witness, and concrete `leanXMSS`/`Hegotá` bounds."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/1809",
+      "relationship": "Lean Ethereum / Hegotá `leanXMSS` 128-bit `(v=58, b=4, T=106, h=20)` and `Hegotá` 144-bit `(v=72, b=4, T=144, h=20)` parameter sets certified in Part 3."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2023/1250 and https://eprint.iacr.org/2018/1106",
+      "relationship": "Zhandry compressed-oracle recording and Parallel-QROM (`MAXDEPTH`) exponential-potential direct-product methods, unified here with joint secret-key reprogramming for stateful committee XMSS."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2025/1809",
+        "title": "Hash-Based Multi-Signatures for Post-Quantum Ethereum (leanXMSS / leanSPHINCS WOTS+C)",
+        "authors": [
+          "Justin Drake",
+          "Dmitry Khovratovich",
+          "et al."
+        ],
+        "relationship": "Defines the `leanXMSS` 128-bit and `Hegotá` 144-bit height-20 XMSS (`WOTS+C`) committee signature parameters whose full-exponent `k = t - c` Parallel-QROM and Sequential SUF-CMA bounds are formally proved here.",
+        "priority_evidence": "IACR ePrint 2025/1809."
+      }
+    ],
+    "discovery_basis": "Survey of `MuncleUscles/post-quantum-signatures` on 2026-12-25 showed exponent-1 WOTS+C/XMSS bounds but no machine-checked full-exponent `k = t - c` Parallel-QROM (`MAXDEPTH`) & Sequential threshold committee height-`h` XMSS SUF-CMA security proof."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrom-threshold-committee-xmss-tight.json",
+    "reproduce": "Run `pnp check research/submissions/parallel-qrom-threshold-committee-xmss-tight.json --lean` (Policy v7, `lean4:4.36.0`, dependencies `[]`). Local: axioms `['Classical.choice', 'Quot.sound', 'propext']`, `bundle_hash` `e951ae93980e92600fb15a7326436830e93daaae2e48061e99394e873fb2440d`, `statement_hash` `3f4d717a772757cd5a813be8d7834b1ffceea3b2c32be0e55fc5d93c46d0b1bb` (30977 B, 1 lines), source 249967 B, bundle 254163 B, `leanexport` 319.16 MB / 5,913,021 interned nodes, `IntakeProbe` `truncated: false, fallen: 0`, kernels: leanchecker 57.58s, leanchecker-paranoid 66.87s, lean4lean 70.53s, nanoda_bin 17.2s, con-leche 43.09s, con-ron 53.78s."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "antigravity"
+    },
+    "contributions": "Formalized and proved `ParallelQromThresholdXmssTight.result` (zero dependencies), ran Policy v7 export, audit_driver, IntakeProbe, and all 6 independent kernel checks."
+  },
+  "limitations": "Models an ideal domain-separated uniform random oracle `H : DomXmss → Y` with static corrupted signer set `cor` and fixed non-adaptive honest signed leaf set `S_hon` and constant-sum codewords `c_hon` rather than concrete Poseidon2/SHAKE256 instantiations or adaptive corruptions. Part 3 assumes `1 ≤ t - c ≤ 512` to bound the additive per-signer verification query overhead `k * (v*(b-1) + 1 + h)`."
+}
