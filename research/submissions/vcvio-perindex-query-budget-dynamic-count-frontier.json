@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact frontier of pinned VCVio per-index query budget: structural bound iff every counted run respects it, answerability essential",
+  "claim": "Directly over pinned VCVio@de1c84d6 OracleComp.IsPerIndexQueryBound and the counting simulation countingOracle.simulate, Contribution.result proves the exact frontier between the structural per-index ROM query budget and dynamic query counting. For every answerable oracle spec (every index has a nonempty answer type), every program oa and budget qb, IsPerIndexQueryBound oa qb holds if and only if every counted run in the support of countingOracle.simulate oa 0 has per-index count at most qb, so observing counted runs certifies the structural per-index budget with no slack. Answerability is essential: a concrete program querying an empty-range oracle has no counted runs, so the dynamic bound holds vacuously at budget 0, while the structural bound at 0 fails because it charges the unanswerable query prefix itself.",
+  "novelty": "Upstream VCVio proves only soundness of the per-index structural bound (IsPerIndexQueryBound.counting_bounded: structural bound implies every counted run respects it), with no converse and no analysis of the answerability hypothesis. This candidate proves the exact converse by induction, charging the first query once against qb t and decrementing the budget for every continuation, and shows the nonempty-answer hypothesis cannot be dropped: an unanswerable query is invisible to dynamic counting (empty counted support, vacuous bound at 0) but is charged by the structural budget. The dividing line between structural and dynamic per-index ROM query budgets is exactly answerability of the oracle spec.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/VCVio QueryBound/Basic at de1c84d6 (VCVio/OracleComp/QueryTracking/QueryBound/Basic.lean)",
+      "relationship": "Pinned IsPerIndexQueryBound and counting_bounded soundness the root statement anchors in; upstream states no completeness direction and no empty-range divergence."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures research artifact query-bound-predicate-budget-implication-frontier (merged)",
+      "relationship": "Closest neighbour by module: predicate-targeted IsQueryBoundP implication iff predicate containment plus budget order, and disjunction budgets not decomposing. Different pinned declaration (IsQueryBoundP vs IsPerIndexQueryBound/countingOracle.simulate) and different frontier (budget implication vs structural-dynamic equivalence); its merged artifact evidences the same import VCVio.OracleComp.QueryTracking.QueryBound.Basic in the verifier mirror."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures closed PR #3840 query-support frontier of a bounded ROM adversary",
+      "relationship": "BoundedAdversary active-oracle support classification (active iff nonzero budget, zero budget iff none, additive sequencing) over the same IsPerIndexQueryBound declaration. No counted-run characterization, no completeness direction, no empty-range sharpness; closed unmerged."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #4445 vcvio-expected-query-budget-pathwise-iff-frontier (merged & credited 225)",
+      "relationship": "Pathwise charged-query bound iff expected bound under every handler, over expectedSimulatedQueryCount/IsQueryBoundP. Different accounting object (expectation vs per-index dynamic count) and different pinned declarations."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures closed PR #4527 SUF-CMA ROM counted run hash counter at most qh",
+      "relationship": "Scheme-level counted-run bound for a concrete SUF-CMA adversary. No general structural-versus-dynamic per-index budget equivalence."
+    }
+  ],
+  "research_direction": "VCVio ROM query-budget accounting: exact structural versus dynamic per-index query budget frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/QueryBound/Basic.lean",
+        "title": "VCVio.OracleComp.QueryTracking.QueryBound.Basic at de1c84d6 (IsPerIndexQueryBound, counting_bounded)",
+        "relationship": "Pinned declarations the root statement constrains and applies; the local VCVio package is exactly this commit, so the local true compile is against the pinned declarations.",
+        "priority_evidence": "post-quantum-signatures open-policy.json Policy v7 library table pins VCVio@de1c84d6; objective territory (3) ROM/QROM unforgeability and query bounds for signature schemes.",
+        "authors": [
+          "Devon Tuma",
+          "Alexander Hicks"
+        ]
+      }
+    ],
+    "discovery_basis": "Dedup 2026-12-25 incl. closed PR search: counting_bounded 0, countingOracle 0, IsPerIndexQueryBound only closed #3840 (disclosed, support classification), structural dynamic query 0, query count completeness no same statement; research slug scan: no per-index/counting-oracle slug, query-bound-predicate-budget-implication-frontier merged disclosed. No bricks path."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-perindex-query-budget-dynamic-count-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-perindex-query-budget-dynamic-count-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2D6BDce3D4d0Dd07e9A4680180B24F7eD887116a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved completeness of the pinned VCVio per-index structural query bound (every counted run respecting qb implies IsPerIndexQueryBound oa qb on answerable specs) and an empty-range counterexample showing answerability is essential, since dynamic counting cannot see an unanswerable query that the structural budget charges."
+  },
+  "limitations": "The equivalence is for the unweighted per-index count of a single program under the counting simulation; it does not address weighted costs, expected counts, or budgets for specs with some unanswerable indices beyond the sharp divergence witness."
+}
