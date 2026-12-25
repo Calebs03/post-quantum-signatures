@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "WOTS codeword Mirsky layer partition exact frontier: n(radix-1)+1 incomparable layers necessary and sufficient, exact chain height (formal)",
+  "claim": "Exact Mirsky layer-partition frontier for pinned VCVio WOTS digit codewords (IncomparableEncoding.Codeword/IncomparableCode, the incomparable hash-chain encoding behind WOTS+/WOTS+C). For every length n and radix with 0 < radix, writing M = n * (radix - 1): (1) every constant-digit-sum layer {x | sum i, (x i).val = s} with s <= M is an IncomparableCode, and every codeword has digit sum at most M, so the M + 1 constant-sum layers partition the whole digit cube into incomparable codes; (2) M + 1 layers are necessary: for every r and every coloring f of all codewords by Fin r whose fibers are IncomparableCodes, M < r, because a coordinatewise chain realising every digit sum 0..M meets each fiber at most once; (3) the bound is attained by the digit-sum coloring into Fin (M + 1); (4) M + 1 is also the exact longest-chain length: there is a strictly coordinatewise-increasing sequence of M + 1 codewords (digit sums 0,1,...,M), and every strictly increasing sequence of codewords has length at most M + 1 since digit sums strictly increase along it and are bounded by M. Upstream proves only that equal-sum distinct codewords are incomparable; the partition optimality, the coloring lower bound and the exact chain height are new.",
+  "novelty": "First exact Mirsky partition number and chain height for the pinned VCVio IncomparableEncoding digit cube: constant-sum layers are optimal among ALL partitions into incomparable codes (coloring lower bound via a full digit-sum chain), and the same number is the exact longest coordinatewise chain length. Adjacent merged work gives the Sperner capacity (largest antichain), maximal-chain counts/LYM weights and constant-sum layer maximality, but no partition lower bound or chain-height exactness.",
+  "prior_art": [
+    {
+      "reference": "Pinned VCVio CryptoFoundations/IncomparableEncoding/Code.lean (Codeword, IncomparableWords, IncomparableCode, incomparableWords_of_sum_eq)",
+      "relationship": "Upstream proves equal-sum distinct codewords are incomparable; no layer partition, coloring lower bound, or chain height."
+    },
+    {
+      "reference": "Research tree slug search 2026-12-26 (2992 entries) + open PR titles (421) + closed PR search (mirsky/IncomparableCode partition/antichain partition codeword)",
+      "relationship": "No Mirsky/layer-partition artifact or PR for the digit cube. Closed #3119 is OptimalOTS DAG depth scheduling (different poset), #3034 nested subtree leases; merged wots-mixed-radix-sperner-budget (antichain capacity), wots-c-digit-cube-maximal-chains (chain count), constant-sum-layer-maximality-frontier (single-layer maximality) are adjacent but distinct."
+    }
+  ],
+  "research_direction": "Incomparable hash-chain encodings (WOTS+/WOTS+C) exact structural limits",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Original Mirsky partition/height proof; duplicate search over merged artifacts, bricks and open/closed PRs recorded in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/wots-codeword-mirsky-layer-partition-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/wots-codeword-mirsky-layer-partition-exact-frontier.json --lean. Local: timeout 180 lake env lean --trust=0 exit 0 no warnings, axioms exactly propext/Classical.choice/Quot.sound, pp.all root statement about 9.5KB."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7cf503dC16AC7C46EE21159d10D2afda71C88dc9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after duplicate search, constructed the full digit-sum chain by induction, proved the coloring lower bound by fiber injectivity along the chain, proved exact chain height from strict digit-sum increase, and prepared the formal bundle."
+  },
+  "limitations": "Assumes 0 < radix so codewords exist; for radix = 0 and n > 0 there are no codewords and the partition number degenerates. The height/partition statements are for the componentwise forgery order on digit codewords, not for a specific hash instantiation."
+}
