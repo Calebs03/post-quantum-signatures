@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Signature key-recovery impossibility for OptimalOTS Secure schemes: every extractor fails except 2 epsilon plus budget over 2^127",
+  "claim": "For every pinned OptimalOTS oracle-algorithm scheme with key-generation, signing and verification cost bounds kb, sb and vb, if the scheme is Correct, has signing failure at most epsilon, and is Secure, then every secret-key extractor e : Signature -> SecretKey applied to one honest signature on message 0 fails with probability at least 1 - 2 * epsilon - (kb + 2 * sb + vb) / 2^securityBits, stated additively as 1 <= 2 * epsilon + (kb + 2 * sb + vb) / 2^securityBits + Pr[e sigma != sk] where sigma is that honest signature and signing failure itself is charged to epsilon, not to the extractor. The extractor is an arbitrary function and needs no cost bound, since in the pinned model only oracle queries cost. The secret key therefore cannot be recovered from a signature in this model. The quantitative form is essential: with epsilon = 1 or with inflated cost bounds a bare non-security conclusion is false, and the probabilistic extractor-failure term avoids any support hypothesis on the extractor.",
+  "novelty": "New here is this impossibility consequence of the pinned Secure, Correct and SigningFailureAtMost definitions jointly, in one root theorem over pinned upstream names only, quantified over every extractor function with its failure probability measured on one honest signature. The proof is an extractor adversary that asks for a signature on message 0, extracts a candidate secret key, and signs message 1 with it; every joint outcome is a win, an honest signing failure, a correct-extraction forge signing failure, a correct-extraction correctness rejection, or an extractor failure, and the four bad parts are charged exactly to the two epsilon allowances, correctness (zero), and the extractor-failure term, with discarded steps removed by the pinned random-oracle presampling discard lemma. This is an impossibility theorem about key recovery from a signature, not a frontier, census or field classification, and no priority over the classical key-recovery-implies-forgery idea is claimed.",
+  "prior_art": [
+    {
+      "reference": "Classical observation for signature schemes that recovering the secret key from a signature yields a forgery on a fresh message",
+      "relationship": "The key-recovery-implies-forgery idea is classical and no priority for it is claimed. What is proved here is its exact quantitative form against the pinned Lean definitions, including the experiment cost kb + 2 * sb + vb, the two additive signing-failure allowances, correctness charging the correct-extraction rejection part to zero, the extractor quantified as an arbitrary cost-free function, and the shared-cache presampling steps the pinned experiment requires. The quantitative form also separates the degenerate case epsilon = 1, where a bare non-security conclusion is false."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #4540 (merged, credited, same author): secret-key guessing necessity for OptimalOTS Secure schemes",
+      "relationship": "Own credited submission in the same necessity genre, sharing the pinned presampling transport toolkit. It bounds every secret-key outcome of key generation using a guessing adversary that never sees a signature; the present result instead quantifies over every extractor from one honest signature and bounds its failure probability. Different adversary, quantifier and conclusion; the kinship is disclosed rather than hidden."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #4860 (open, same author): public-key binding necessity for OptimalOTS Secure schemes",
+      "relationship": "Own concurrent submission in the same necessity genre. It assumes a public-key-independent verifier and uses a self-key adversary; the present result assumes nothing about the verifier and uses an extractor adversary. Different hypothesis, adversary and conclusion; disclosed rather than hidden."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PRs #4348, #1654, #1279, #4035, #4178 and #3752 (closed-unmerged at the 2026-12-26 scan): secret-key recovery / extractor neighbourhood",
+      "relationship": "Closest closed neighbours by title/metadata keyword scans (secret-key recovery, signature extractor, extractor necessity). None was found to state this joint Correct, SigningFailureAtMost, cost-bound and Secure extractor-failure inequality. Cited from title/metadata only; their bodies and proofs were not read."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #3520 (merged, credited, same author): OptimalOTS correctness quantifier frontier",
+      "relationship": "Own credited submission on message-choice quantifiers in Correct and SigningFailureAtMost. It does not treat Secure or key recovery from a signature; the present bound is about extractor failure under security."
+    }
+  ],
+  "research_direction": "OptimalOTS oracle-algorithm security semantics: impossibility of secret-key recovery from one signature under Secure, Correct and signing-failure bounds",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/ots.golf-dev/tree/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c",
+        "title": "OptimalOTS pinned Model and OracleAlgorithm definitions",
+        "authors": [
+          "leanEthereum"
+        ],
+        "relationship": "Pinned upstream Scheme, Secure, Correct, SigningFailureAtMost, cost fields, Signature, SecretKey and securityBits definitions used directly in the root statement.",
+        "priority_evidence": "Pinned contract definitions only; no competitor proof or body was read or copied."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6a948a3f7f6b379d94dd4358904188b34",
+        "title": "VCVio pinned random-oracle presampling and EvalDist probability lemmas",
+        "authors": [
+          "Verified-zkEVM"
+        ],
+        "relationship": "Pinned presampling discard lemma for the shared random oracle and EvalDist bind-conditioning lemmas used below the root theorem.",
+        "priority_evidence": "Standard pinned library lemmas only; the extractor adversary, joint-event charging and impossibility statement are in the submitted source."
+      }
+    ],
+    "discovery_basis": "Read the pinned Secure experiment and asked what it forces on recovering the secret key from the one honest signature the experiment hands out. An extractor adversary extracts a candidate key from that signature and signs a fresh message with it; correctness and the signing-failure bound force the forgery to succeed except for two epsilon allowances and the extractor's own failure probability, and Secure bounds the win at the experiment's exact cost kb + 2 * sb + vb. Discarded steps are removed by presampling. Corpus keyword scans of the signatures track on 2026-12-26 found no exact competitor in this form; private drafts are invisible to that scan."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/signature-key-recovery-impossibility.json",
+    "reproduce": "Run the trusted pnp check research/submissions/signature-key-recovery-impossibility.json --lean with the post-quantum-signatures config and protocol-pinned tools; expect pass, axioms exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7088d6D01B15ba5C62529A20C9120E60c6ecfc5A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the signature key-recovery impossibility question in the pinned Secure, Correct and SigningFailureAtMost definitions, designed the extractor adversary, the joint-event charging and presampling transport arguments, wrote the Lean proof and bundle, and ran the competitor scan and VM compile checks. AI assistance was used for proof search, drafting and checking; the named wallet signs and submits."
+  },
+  "limitations": "This is an impossibility bound for recovery from one honest signature on a fixed message, not a construction and not a sufficiency claim: making key recovery hard alone does not make a scheme Secure. The extractor is a deterministic function of the signature alone; randomized extractors and extractors using the public key, the message or oracle access are not treated, although the same adversary shape would charge those variants similarly. The budget term charges honest key generation, two signing and verification costs, so for schemes with very expensive honest parties the bound is weak exactly as the pinned Secure definition is. The two additive epsilon terms are the scheme's own signing-failure allowance, once for the honest signature and once for the extracted-key signature, and cannot be removed at this generality: with epsilon = 1 the bound is vacuous. The key-recovery-implies-forgery idea is classical; novelty is claimed only for the exact pinned-definition quantitative form. Neighbour distinctness rests on title/metadata and keyword scans, not on reading competitor proofs; private drafts are invisible."
+}
