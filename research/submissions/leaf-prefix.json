@@ -1,0 +1,92 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Check an EthLib XMSS leaf cap from the shortest decisive high-byte prefix",
+  "claim": "Window.result proves for every native signature and natural exclusive cap that the guard agrees with comparison on the decoded leanVM index. The number of low bytes left unread is maximal among prefixes determining that answer for all 32-bit completions. The guarded verifier accepts exactly when the index is permitted and native verification succeeds.",
+  "novelty": "The caller can decide a cap before full decoding. The scan visits little-endian header positions in descending order only while completions can disagree. A block characterization proves both sufficiency and necessity of the stopping point, then the native byte theorem transfers the result to the actual signature vector.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Xmss/Checks.lean#L32-L36",
+      "relationship": "States the caller obligation to check leaf restrictions separately."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/LeanVM.lean",
+      "relationship": "Supplies native leaf byte correspondence."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4449",
+      "relationship": "Field locality identifies the whole leaf field. Here we establish when a proper prefix already decides the policy."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3706",
+      "relationship": "A registry tracks used leaf intervals. This guard checks one serialized signature without a registry."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2649",
+      "relationship": "Window assignments concern allocation rather than minimal prefix decisions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4237",
+      "relationship": "Counter lifetime concerns availability of draws. This checks a caller cap on received bytes."
+    }
+  ],
+  "research_direction": "Implementation correctness for caller-enforced leaf restrictions in EthLib XMSSChecks.verify",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Xmss/Checks.lean#L32-L36",
+        "relationship": "States the caller obligation to check leaf restrictions separately.",
+        "title": "EthLib XMSSChecks.verify",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/LeanVM.lean",
+        "relationship": "Supplies native leaf byte correspondence.",
+        "title": "EthLib signature byte bridge",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4449",
+        "relationship": "Field locality identifies the whole leaf field. Here we establish when a proper prefix already decides the policy.",
+        "title": "EthLib leanXMSS field locality exact: each leanVM field reads exactly its own byte range, fields independent, verify through fields",
+        "authors": [
+          "System-Crashed"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3706",
+        "relationship": "A registry tracks used leaf intervals. This guard checks one serialized signature without a registry.",
+        "title": "Used-leaf interval registry exact frontier over the pinned leanXMSS window: at most min(q, 1556-q+1) intervals, sharp in both regimes (formal)",
+        "authors": [
+          "padin09621950-creator"
+        ],
+        "priority_evidence": "Public before submission."
+      }
+    ],
+    "discovery_basis": "Compared the native caller restriction and byte bridge against field locality, registry, allocation and counter results."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leaf-prefix.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/leaf-prefix.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex for kirilaa wrote the prefix scanner, completion characterization, optimality argument and guarded verification proof."
+  },
+  "limitations": "Optimality concerns contiguous most-significant prefixes for the cap check alone. No claim about physical loads, arbitrary byte probes, verifier cost, or enforcing key state. Native XMSS (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (1556, N/A, N/A, N/A, N/A) per signature."
+}
