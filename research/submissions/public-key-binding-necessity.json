@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Public-key binding necessity for OptimalOTS Secure schemes: pk-independent verification forces signing failure or budget over 2^127",
+  "claim": "For every pinned OptimalOTS oracle-algorithm scheme with key-generation, signing and verification cost bounds kb, sb and vb, if the scheme is Correct, has signing failure at most epsilon, is Secure, and its verifier does not depend on the public key at all (the verification program is literally equal for every pair of public keys, message and signature), then 1 <= epsilon + (2 * kb + 2 * sb + vb) / 2^securityBits. Security therefore necessitates public-key binding in this model: at small costs and small signing failure a public-key-independent verifier cannot be Secure, because an attacker generates its own key pair, signs a fresh message with its own secret key, and the signature is accepted under the honest public key exactly as under its own. The quantitative form is essential: with epsilon = 1 or with inflated cost bounds the bare conclusion that such a scheme is not Secure is false.",
+  "novelty": "New here is this necessity consequence of the pinned Secure, Correct and SigningFailureAtMost definitions jointly, in one root theorem over pinned upstream names only, with public-key independence stated as literal program equality of the verifier. The proof is a self-key adversary that generates its own key pair and signs a fresh message; public-key independence swaps the honest public key for the attacker's own inside the security experiment, the discarded honest key-generation and signing steps are removed by the pinned random-oracle presampling discard lemma, and the joint win, signing-failure and rejection events are charged exactly to Secure, the signing-failure allowance and correctness. This is a necessity theorem about verifier binding, not a frontier, census or field classification, and no priority over the classical key-substitution idea is claimed.",
+  "prior_art": [
+    {
+      "reference": "Classical key-substitution / unknown key-share observation for signature schemes (a verifier that ignores the public key accepts signatures made under an attacker's own key)",
+      "relationship": "The key-substitution idea is classical and no priority for it is claimed. What is proved here is its exact quantitative form against the pinned Lean definitions, including the experiment cost 2 * kb + 2 * sb + vb, the additive signing-failure allowance, correctness charging the rejection part to zero, and the shared-cache presampling steps the pinned experiment requires. The quantitative form also separates the degenerate case epsilon = 1, where the bare non-security conclusion is false."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PRs #4338, #2282, #4473, #4303 and #4500 (open at the 2026-12-25 scan): public-key binding / pk-independence neighbourhood",
+      "relationship": "Closest open neighbours by title/metadata in a dense pk-independent, public-key binding and key-substitution neighbourhood. None was found by keyword and co-occurrence scans to state this joint Correct, SigningFailureAtMost, cost-bound and Secure necessity inequality. Cited from title/metadata only; their bodies and proofs were not read."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #4540 (open, same author): secret-key guessing necessity for OptimalOTS Secure schemes",
+      "relationship": "Own concurrent submission in the same necessity genre, sharing the pinned presampling transport toolkit. It bounds every secret-key outcome of key generation using a guessing adversary; the present result instead assumes a public-key-independent verifier and uses a self-key adversary. Different hypothesis, adversary and conclusion; the kinship is disclosed rather than hidden."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #3105 (merged, credited, same author): OptimalOTS Admissible non-cost fields each independent: cache-support size separation, signing-failure witness",
+      "relationship": "Own credited neighbour classifying Admissible fields, including Correct and SigningFailureAtMost. It does not use Secure or public-key independence; the present result is the binding necessity those definitions jointly force."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #3520 (merged, credited, same author): OptimalOTS correctness quantifier frontier: secret-key messages, zero rejection, exact 2^msgBits signing-failure loss",
+      "relationship": "Own credited submission on message-choice quantifiers in Correct and SigningFailureAtMost. It does not treat Secure or verifier binding to the public key; the present bound is about public-key independence under security."
+    }
+  ],
+  "research_direction": "OptimalOTS oracle-algorithm security semantics: necessary public-key binding from Secure, Correct and signing-failure bounds",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/ots.golf-dev/tree/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c",
+        "title": "OptimalOTS pinned Model and OracleAlgorithm definitions",
+        "authors": [
+          "leanEthereum"
+        ],
+        "relationship": "Pinned upstream Scheme, Secure, Correct, SigningFailureAtMost, cost fields, PublicKey, Message, Signature and securityBits definitions used directly in the root statement.",
+        "priority_evidence": "Pinned contract definitions only; no competitor proof or body was read or copied."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6a948a3f7f6b379d94dd4358904188b34",
+        "title": "VCVio pinned random-oracle presampling and EvalDist probability lemmas",
+        "authors": [
+          "Verified-zkEVM"
+        ],
+        "relationship": "Pinned presampling discard lemma for the shared random oracle and EvalDist bind-conditioning lemmas used below the root theorem.",
+        "priority_evidence": "Standard pinned library lemmas only; the self-key adversary, public-key swap, conditioning split and necessity statement are in the submitted source."
+      }
+    ],
+    "discovery_basis": "Read the pinned Secure experiment and asked what it forces on the verifier's use of the public key. A self-key adversary signs a fresh message under its own key pair; if verification ignores the public key, that signature is accepted under the honest key exactly as under the attacker's, so correctness and the signing-failure bound force the forgery to succeed except with probability epsilon, and Secure bounds the win at the experiment's exact cost 2 * kb + 2 * sb + vb. The honest key-generation and signing steps whose results the experiment discards are removed by presampling. Corpus scans of the signatures track on 2026-12-25 found no exact competitor in this form, in a dense public-key binding neighbourhood; private drafts are invisible to that scan."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/public-key-binding-necessity.json",
+    "reproduce": "Run the trusted pnp check research/submissions/public-key-binding-necessity.json --lean with the post-quantum-signatures config and protocol-pinned tools; expect pass, axioms exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7088d6D01B15ba5C62529A20C9120E60c6ecfc5A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the public-key binding necessity question in the pinned Secure, Correct and SigningFailureAtMost definitions, designed the self-key adversary, the public-key swap, the presampling transport and the joint-event charging arguments, wrote the Lean proof and bundle, and ran the competitor scan and VM compile checks. AI assistance was used for proof search, drafting and checking; the named wallet signs and submits."
+  },
+  "limitations": "This is a necessity bound, not a construction and not a sufficiency claim: binding verification to the public key alone does not make a scheme Secure. Public-key independence is assumed in the strong form of literal program equality of the verifier across public keys; a weaker distributional form is not treated. The budget term charges honest and attacker key generation, two signing and verification costs, so for schemes with very expensive honest parties the bound is weak exactly as the pinned Secure definition is. The additive epsilon is the scheme's own signing-failure allowance and cannot be removed at this generality: with epsilon = 1 a pk-independent scheme can be Secure. The key-substitution idea is classical; novelty is claimed only for the exact pinned-definition quantitative form. Neighbour distinctness rests on title/metadata and keyword scans, not on reading competitor proofs; private drafts are invisible."
+}
