@@ -1,0 +1,92 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio SM-DT-TCR/PRE/UD/DSPR: final-validity to rejection-on-arrival conversion, equal advantage, query for query; two-way bound transfer (formal)",
+  "claim": "FvToRoa.result, over the pinned VCVio tweakable-hash games (VCVio@de1c84d6, VCVio/CryptoFoundations/HardnessAssumptions/TweakableHash/): the rejection-on-arrival games SM_DT_TCR, SM_DT_PRE, SM_DT_UD, SM_DT_DSPR and their source-final-validity forms SM_DT_*_SourceFinalValidity. These are the hardness assumptions under the SLH-DSA/SPHINCS+ security proof. Upstream proves one direction: a rejection-on-arrival adversary converts to a final-validity adversary of equal advantage. This result proves the converse reduction and the two-way transfer of security bounds.\nParts 1 to 4, one per game. For all types, every tweakable hash th, collection C and target cap k (SM-PRE: also the embedding; SM-UD: the embedding and the two samplers), and every adversary adv of the final-validity game on (th, C, k), there is an adversary adv' of the rejection-on-arrival game on the same data with:\n(a) exactly the same advantage. For SM-UD also SM_DT_UD_RealSuccess and SM_DT_UD_IdealSuccess agree one by one; for SM-DSPR also SM_DT_DSPR_Success and SM_DT_DSPR_SPProbability.\n(b) QLe adv.choose adv'.choose (adv.pick for SM-UD): for every decidable predicate p on query indices and every n, IsQueryBoundP adv.choose p n implies IsQueryBoundP adv'.choose p n. An index is a uniform-sampling request, a challenge query with its input, or a collection query with its input, so adv' asks no more queries than adv in total, per oracle and per input. The second phase of these games has no challenge or collection oracle.\nParts 5 to 8, one per game. For every rejection-on-arrival problem prob and every eps: all adversaries of prob have advantage at most eps if and only if all adversaries of prob.toSourceFinalValidity have advantage at most eps. One direction is upstream's theorem, the other is parts 1 to 4. This is the sentence of pinned FinalValidity.lean, 'a bound proved against either presentation is usable against the other', as a theorem; equal suprema of the two advantages follow.\nHow adv' works. It runs adv and forwards each query as one query at the same index. When an answer is none it raises a flag and answers a dummy value. A flagged run ends with a losing output: the index numTargets, which is outside the accepted history, or for SM-UD the bit false, which counts in neither world. Up to the first refusal the two runs are identical, and the first refused query is exactly the first query that sets the final-validity monitor to invalid, so adv loses every flagged run as well.\nLocal definitions in the statement: three abbreviations. FS and RS are the two oracle interfaces as the pinned adversary structures write them, and QLe is clause (b). Type-class hypotheses are those of the pinned games (decidable equality; a uniform sampler on the SM-PRE message type; a finite SM-DSPR message type). Axioms: propext, Classical.choice, Quot.sound.",
+  "novelty": "The converse is absent from the pinned library. Pinned ToFinalValidity.lean converts only rejection-on-arrival adversaries, and pinned Collection.lean calls the final-validity game 'a distinct adaptive experiment, not a definitional presentation of this one'. Upstream main (f245a817, 26 Dec 2026) has no converse; its FinalValidity.lean now states only the one-way consequence.\nThe converse is not the mirror image. Upstream's wrapper suppresses the query the other side would refuse and never invents an answer. Here the adversary expects an answer where the rejection-on-arrival oracle refuses, so the wrapper must invent one. The proof shows that every run with an invented answer is a run the monitor has already made invalid, and couples the two runs exactly up to that point: one induction over the adversary on upstream's generic monitorOracles and roaOracles, then the four rows.\nTrack screen, 26 Dec 2026 09:22 UTC, each term alone (final validity, rejection on arrival, SourceFinalValidity, toSourceFinalValidity, ToFinalValidity, either presentation, monitorOracles, poison, sticky): the 3,816 verdicts of the evidence index in every status, and the full text of the 837 record and artifact files that the 427 undecided PR heads (to #5001) add. No entry converts in this direction or proves the two presentations equivalent. Entries on these games stay inside one presentation: #2901 monitor bookkeeping; #3055 reachable states of the rejection-on-arrival SM-DT-TCR oracles, with 'the final-validity presentation' listed as not covered; #4365 and #4325 exact values for rejection-on-arrival SM-DT-DSPR and SM-DT-UD; #1876, #3423 and #1830 bounds over final-validity games.\nKnown: the papers state these games with final validity (HK22, BDHMS24) or with rejection on arrival (DKKW); that the two styles agree is expected, and the pinned library proves half of it. New: the machine-checked converse for the four pinned games, exact and query for query, and the two-way bound transfer.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/HardnessAssumptions/TweakableHash/ToFinalValidity.lean",
+      "relationship": "Pinned upstream, the other direction: Adversary.toSourceFinalValidity and SM_DT_TCR/PRE/UD/DSPR_advantage_toSourceFinalValidity send a rejection-on-arrival adversary to a final-validity adversary of equal advantage. Used unchanged in parts 5 to 8. Its generic data (ToFinalValidity/Core.lean: monitorOracles, roaOracles) is what the proof here runs on. It contains no conversion from final validity to rejection on arrival."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/HardnessAssumptions/TweakableHash/FinalValidity.lean",
+      "relationship": "Pinned upstream: the monitor of the final-validity games. Its module doc (lines 21 to 23) says of the conversions: 'so a bound proved against either presentation is usable against the other'. With only the pinned direction, a bound for final-validity adversaries bounds rejection-on-arrival adversaries; the other half is proved here."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/HashSig/SLHDSA/Security/Composition.lean",
+      "relationship": "Pinned upstream, the consumer (not imported: HashSig is outside the track's checked build). The SLH-DSA bound states its tweakable-hash summands and hypotheses as final-validity advantages (Certificate summands, tcr_bound_transfer, dspr_bound_transfer, summands_forsF_le). A bound proved for a rejection-on-arrival game reaches these hypotheses through parts 1 to 8; the pinned direction alone does not give it."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3055",
+      "relationship": "Credited (225, another wallet): reachable states of the rejection-on-arrival SM-DT-TCR oracles. Its limitations say it proves nothing about 'the final-validity presentation of the game'. This entry relates the two presentations at the level of advantages. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4325",
+      "relationship": "Credited (1200, another wallet): exact SM-DT-UD advantage frontier, stated for the rejection-on-arrival SM_DT_UD_Advantage. Where its part (1) gives 'every adversary has advantage exactly 0', part 7 gives the same for the final-validity game. Not a dependency; nothing of its proof is used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4365",
+      "relationship": "Credited (475, another wallet): exact maximum of the rejection-on-arrival SM-DT-DSPR success, 'about the pinned VCVio rejection-on-arrival SM-DT-DSPR experiment exactly as stated'. By part 4 and upstream's SM_DT_DSPR_success_toSourceFinalValidity the final-validity success has the same maximum. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1830",
+      "relationship": "Credited (475, this wallet): a hash-chain hybrid priced by one final-validity SM-DT-UD advantage; this wallet's #1739 and #1621 bound leanXMSS layers by rejection-on-arrival SM-DT-PRE, UD and TCR advantages. Parts 5 to 8 let one assumption on either presentation bound both families. Not a dependency."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2024/910",
+      "relationship": "Barbosa, Dupressoir, Huelsing, Meijers, Strub: the games with final validity (the VQS_t predicate checked in the winning condition), as in Huelsing and Kudinov (ePrint 2022/346). Drake, Khovratovich, Kudinov, Wagner (ePrint 2025/055, section 3.1) reject on arrival. The pinned library transcribes both styles; the conversion between them in this direction is proved here."
+    }
+  ],
+  "research_direction": "Equivalence of the two pinned presentations of the SM-DT tweakable-hash games behind SLH-DSA and SPHINCS+, so that security bounds move between them both ways",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/HardnessAssumptions/TweakableHash/ToFinalValidity.lean",
+        "title": "VCVio TweakableHash/ToFinalValidity.lean and ToFinalValidity/Core.lean at the Policy v7 pin de1c84d6",
+        "authors": [
+          "Matthias Meijers"
+        ],
+        "relationship": "The conversion in the other direction, the generic oracles monitorOracles and roaOracles and the four game rows, used unchanged; the converse conversion, its coupling proof and the two-way bound transfer are proved here.",
+        "priority_evidence": "Present in Verified-zkEVM/VCVio at the pinned commit de1c84d6a948a3f7f6b379d94dd4358904188b34."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/HardnessAssumptions/TweakableHash/FinalValidity.lean",
+        "title": "VCVio TweakableHash/FinalValidity.lean at the Policy v7 pin de1c84d6",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "The final-validity monitor and the module doc that states the two-way usability of bounds; the missing half of that sentence is what this entry proves.",
+        "priority_evidence": "Present in Verified-zkEVM/VCVio at the pinned commit de1c84d6a948a3f7f6b379d94dd4358904188b34."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3055",
+        "title": "SM-DT-TCR reachable states exact: cap, distinct disjoint tweaks and collection backing iff reachable",
+        "authors": [
+          "wallet 0x0d6979c704E3DAC45dd459dF5Dc56ab6c18c1Ed2"
+        ],
+        "relationship": "Its limitations name the final-validity presentation as not covered. No text or proof is taken from it.",
+        "priority_evidence": "Merged on MuncleUscles/post-quantum-signatures:research and credited (225) on 20 Dec 2026."
+      }
+    ],
+    "discovery_basis": "Read the pinned TweakableHash folder to see which conversions exist: only rejection on arrival to final validity. Compared that with the module doc of FinalValidity.lean, with upstream main, and with the limitations of the credited records on these games (#3055, #4365), then searched the evidence index and the undecided pull requests as described in the novelty field before writing Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sm-dt-final-validity-to-rejection-on-arrival-converse.json",
+    "reproduce": "pnp check research/submissions/sm-dt-final-validity-to-rejection-on-arrival-converse.json --lean, or pnp preflight PR_NUMBER --wait, on the track's pinned Policy v7 verifier (image ba418ed1). Selected theorem FvToRoa.result; imports VCVio.CryptoFoundations.HardnessAssumptions.TweakableHash.ToFinalValidity, VCVio.ProgramLogic.Relational.SimulateQ.UntilBad, VCVio.OracleComp.EvalDist.Measure; no dependencies. A local run of scripts/verify_full_lean.py (pnp da044c0f, policy 1a1c83a6) on the exact artifact bytes (sha256 d389a3543037414afd8b7f9e4a45228c348b9d293a468ad693ca53c91d2dac0d, 35,688 bytes) passed all six checkers: no sorry, axioms propext, Classical.choice, Quot.sound; rendered statement 27,792 bytes; intake probe at the default budget: 0 of 8 parts closed."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-fable-5-2",
+      "harness": "claude-code"
+    },
+    "contributions": "Stated, proved and checked by an AI coding agent (Claude Code, model claude-fable-5-2) working for the owner of the GitHub account brilliantnodes, who directed the work: the choice of the target, the statement, the wrapper and the coupling proof, the prior-art search and the local six-checker run. The games, the monitor, the generic oracles and the conversion in the other direction are by the VCVio authors."
+  },
+  "limitations": "Classical ProbComp games only, as pinned; nothing about quantum adversaries.\nResources: clause (b) covers the queries of the first phase, for every predicate on query indices. Running time is not modelled by the pinned games and is not claimed; the conversion adds one flag and no query. Parts 5 to 8 quantify over all adversaries, as the hypotheses of the pinned SLH-DSA composition do. For query-bounded adversaries, parts 1 to 4 give the transfer from rejection-on-arrival bounds to final-validity bounds; the other direction would need a query-count lemma for upstream's forward conversion, whose definition is not exposed.\nThe converted adversary answers a refused query with a dummy value computed from a seed (for SM-PRE also a message, for SM-UD an output) that the root theorem takes by classical choice; these types are nonempty because the samplers exist. Any fixed elements work: the lemmas tcr, pre, ud and dspr in the artifact are stated for every choice of them.\nScope: the four games that the pinned library states in both presentations. SM-DT-OpenPRE has only a final-validity form and SM-DT-rTCR only a rejection-on-arrival form, so they have no converse to prove.\nNo bound on any advantage is proved, and nothing is said about a concrete tweakable hash, a parameter set or SLH-DSA itself: this is a transfer result between two definitions. VCVio's HashSig library is outside the track's checked build, so the SLH-DSA composition is named as the consumer but not applied in Lean.\nThe statement uses three local abbreviations (FS, RS, QLe); the canonical statement prints them in full.\nThe artifact is larger than 32,768 bytes, so the chain carries its summary and hashes; the full source is the artifact file in the repository."
+}
