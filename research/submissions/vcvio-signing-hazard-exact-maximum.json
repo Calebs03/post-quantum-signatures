@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact maximum of the pinned VCVio signing-hazard bound: 1-(1-epsilon)^q under the same hypotheses, attained, strictly below q*epsilon (formal)",
+  "claim": "SigningHazardExact.result, over the pinned VCVio@de1c84d6, VCVio/CryptoFoundations/SignatureAlg/SigningHazard.lean. Upstream: if key generation, allowed ambient steps and verification never raise a hazard bad on the interpreting state, and every run of signing from a state outside bad raises it with probability at most epsilon, then an adversary with allowed ambient queries and at most q signing queries ends the unforgeability transcript experiment in bad with probability at most q*epsilon (SignatureAlg.prEvent_run_unforgeableTranscriptExperiment_le, from QueryImpl.prEvent_run_add_withLogging_le).\nThe statement defines HazardHyp, the seven hypotheses of that theorem in its order, and hazardPr, the probability that the transcript experiment interpreted through so from s0 ends in bad. Proved:\n1. Sharper bound, same hypotheses. For every ambient spec, state type, scheme, interpretation, adversary, allowed, bad, epsilon, s0, query predicate p and q: HazardHyp implies hazardPr <= 1 - (1 - epsilon)^q.\n2. Comparison. For all q and epsilon: 1 - (1 - epsilon)^q <= q*epsilon, strictly when q >= 2 and 0 < epsilon < 1. So in that range no instance reaches the upstream bound.\n3. Attainment. For all n, a <= n + 1 and q there are an interpretation of the ambient oracle Unit ->o Fin (n+1) on Bool state, a scheme over it and an adversary that satisfy HazardHyp with no allowed ambient query, bad = (b = true), epsilon = a/(n+1), s0 = false, p = signing queries and budget q, and whose hazard probability is exactly 1 - (1 - a/(n+1))^q.\nSo for every rational epsilon in [0, 1] and every q, the largest hazard probability the upstream hypotheses allow is exactly 1 - (1 - epsilon)^q, and q*epsilon overstates it whenever q >= 2 and 0 < epsilon < 1.\nProof: upstream's induction over the adversary, with the signing step closed by x + (1 - g)y <= 1 - (1 - epsilon)g for x + y <= 1, x <= epsilon, g <= 1 (key_ineq) where upstream adds epsilon. The instance: each signature makes one ambient query, answered by a uniform draw r from Fin (n+1) that sets the flag when r < a; the adversary asks q signatures and nothing else; the flag stays false iff all q draws avoid [0, a), probability ((n+1-a)/(n+1))^q, computed by induction.\nAlso proved in the artifact, not in the selected statement: run_le, the same sharpening of QueryImpl.prEvent_run_add_withLogging_le for the logged signing handler.\nConsumer: the pinned HashSig/SLHDSA/Security/HedgedKeyBound.lean applies the upstream theorem at q = qs (prEvent_idealRun_randDerivedAt_le: a randomizer derivation at opt_rand = o, probability <= epsilon per signature) and multiplies it by (qh + qs + 1)/|Y| in SLH-DSA's forging bound prEvent_romSchemeRun_strongWins_or_runPrfKeyClash_le. Part 1 applies there with the same hypotheses, giving the term (1 - (1 - epsilon)^qs)(qh + qs + 1)/|Y|.",
+  "novelty": "New is the exact worst case of the pinned hazard bound. Credited #4205 (475, another wallet) shows each of its five gates is sharp, with a deterministic family whose hazard probability is 0 or 1, and lists as not classified: \"probabilistic per-signing hazard below 1 ... and quantitative slack inside the q*epsilon bound for a fixed scheme\". This record classifies exactly that: for 0 < epsilon < 1 and q >= 2 the q*epsilon bound always has slack, the maximum is 1 - (1 - epsilon)^q, and it is attained. Credited #3184 (475, another wallet) proves the q*epsilon bound for EUF-CMA and 0 for EUF-NMA and says reductions may price the hazard as q*epsilon; part 2 shows q*epsilon is not attained for q >= 2, 0 < epsilon < 1, and parts 1 and 3 give the exact price. Neither record is a dependency: the proof reuses upstream's induction, not their theorems.\nThe product form is the textbook value for q independent trials. New here is that it holds under upstream's weaker hypotheses (a per-run bound from any reachable state, an adaptive adversary, no independence), and that nothing smaller holds.\nSearch, 26 Dec 2026 10:34 UTC, each term alone (hazard, SigningHazard, prEvent_run_add_withLogging, unforgeableTranscriptExperiment, \"1 - (1 - \"): the evidence index with all statuses (3,827 entries), the merged records, and the record and artifact files of the 427 undecided pull request heads to #5012. Besides #3184 and #4205, two entries treat this bound. #4899 (no verdict), opened after this PR, proves the upper bound and its strictness (parts 1 and 2) under the same hypotheses; it has no attainment (part 3), so it does not show that the bound is the maximum. #4821 (rejected) is a union bound for two hazards. Other hits are other subjects (#1294, #1299, #2347: retry and grinding laws, a reused WOTS+C leaf; credited #4571, #4619: QROM tightness; credited #4648: encoded oracles) or name the module in passing.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4205",
+      "relationship": "Credited (475, another wallet): every gate of the pinned signing-hazard bound is sharp, by a deterministic family with hazard probability 0 or 1. Its limitations name probabilistic per-signing hazard below 1 and quantitative slack inside q*epsilon as not classified; this record classifies them. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3184",
+      "relationship": "Credited (475, another wallet): the q*epsilon hazard bound for EUF-CMA and exactly 0 for EUF-NMA; it says reductions may price the hazard as q*epsilon. Parts 1 to 3 here give the exact maximum 1 - (1 - epsilon)^q and show q*epsilon is not attained for q >= 2, 0 < epsilon < 1. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/SignatureAlg/SigningHazard.lean",
+      "relationship": "The pinned theorems sharpened: SignatureAlg.prEvent_run_unforgeableTranscriptExperiment_le (part 1, same hypotheses) and QueryImpl.prEvent_run_add_withLogging_le (run_le in the artifact). The induction is upstream's; only the signing step's arithmetic changes."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/HashSig/SLHDSA/Security/HedgedKeyBound.lean",
+      "relationship": "Pinned consumer: prEvent_idealRun_randDerivedAt_le applies the upstream bound at q = qs inside SLH-DSA's hedged forging bound. Not imported (not built in the verifier image); the consequence is stated in the claim, not proved."
+    }
+  ],
+  "research_direction": "Classical ROM/CMA query bounds for signatures: exact value of the signing-hazard term that hedged hash-based signers (SLH-DSA opt_rand) pay per signing query",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/SignatureAlg/SigningHazard.lean",
+        "title": "VCVio SigningHazard.lean: a hazard raised only by signing",
+        "authors": [
+          "Alexander Hicks (VCVio contributors)"
+        ],
+        "relationship": "Extended: the bound q*epsilon is replaced by 1 - (1 - epsilon)^q under the same hypotheses, and shown exact. The proof of part 1 follows the upstream proof step for step.",
+        "priority_evidence": "Present in Verified-zkEVM/VCVio at the pinned commit de1c84d6a948a3f7f6b379d94dd4358904188b34."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4205",
+        "title": "Exact gate frontier of the pinned VCVio signing-hazard bound: every phase gate is sharp at probability one",
+        "authors": [
+          "wallet 0x2D6BDce3D4d0Dd07e9A4680180B24F7eD887116a"
+        ],
+        "relationship": "Its limitations name the open question this record answers. No text or proof is taken from it.",
+        "priority_evidence": "Merged on MuncleUscles/post-quantum-signatures:research and credited as pr-4205-0939ba8168e2-7a219c80edd0."
+      }
+    ],
+    "discovery_basis": "Found on 2026-12-25 by reading the limitations of credited #4205 next to the upstream proof: the signing step adds epsilon to a probability that is already at most one, so the bound is loose whenever two signing runs can both raise the hazard. The search described in the novelty field found no record of the product bound or of its attainment."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-signing-hazard-exact-maximum.json",
+    "reproduce": "pnp check research/submissions/vcvio-signing-hazard-exact-maximum.json --lean, or pnp preflight PR_NUMBER --wait, on the track's pinned Policy v7 verifier (image ba418ed1). No dependency. Selected theorem SigningHazardExact.result; imports VCVio.CryptoFoundations.SignatureAlg.SigningHazard and VCVio.OracleComp.Constructions.UniformFinMeasure. A local run of scripts/verify_full_lean.py (pnp da044c0f, policy 1a1c83a6) on the exact artifact bytes (sha256 ee628bb44bd5a2d30577f3c9a4e926c7878c769cb098224424bcb5a5b2063ced, 20,591 bytes) passed: production_verified, all six checkers (leanchecker, leanchecker-paranoid, lean4lean, nanoda, con-leche, con-ron), no sorry, axioms propext, Classical.choice, Quot.sound; rendered statement 26,231 bytes; intake probe at the default budget: 0 of 3 parts closed."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Stated, proved and checked by an AI coding agent (Claude Code, model claude-opus-5-5) working for the owner of the GitHub account brilliantnodes, who directed the work: the choice of the target, the sharper bound and its proof, the attaining instance, the prior-art search and the local verifier run. The pinned theorems and their proof pattern are by Alexander Hicks (VCVio)."
+  },
+  "limitations": "Attainment is proved for epsilon = a/(n+1), every rational in [0, 1]. For an irrational epsilon the bound is approached by rational epsilon' <= epsilon; attainment is not proved (ProbComp draws only from finite uniform ranges). The attaining instance is a minimal unit scheme (one ambient oracle, Bool state, an adversary with no ambient query and q signing queries): it shows that no bound in q and epsilon alone can be smaller, not that a deployed scheme reaches it.\nSize of the gain: the two bounds differ by about C(q,2) epsilon^2 when q*epsilon is small, so at the epsilon of a uniform opt_rand (1/|Y|) the gain is second order. At epsilon = 1 (deterministic SLH-DSA, opt_rand = PK.seed = o) the new bound is 1, which Pr <= 1 also gives; there it removes the factor qs from the upstream SLH-DSA term, but only because upstream does not cap q*epsilon at 1.\nThe SLH-DSA consequence is read off the pinned HashSig files, not proved: HashSig is not built in the verifier image. Only the experiment-level sharpening is in the selected statement; run_le is checked with the artifact but not stated.\nNo unforgeability bound and no concrete epsilon for any scheme; hazards raised by key generation, ambient queries or verification stay excluded by hypothesis, as upstream."
+}
