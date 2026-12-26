@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact one-entry evolution frontier for Merkle extraction: live-target causality and depth-one iff (formal)",
+  "claim": "Contribution.result proves in Lean 4.36.0 over the pinned VCVio Merkle extractor (import VCVio.CryptoFoundations.MerkleTree.MultiExtractability.Evolution; dependencies []) the exact one-entry evolution frontier for MerkleTreeExtractor.tree. For every skeleton, address key, log, root and appended entry: (1) causality - if appending the entry changes the extracted tree, its response was already a live target of the pre-append extraction (entry.2 in targets); (2) depth-one completeness - on the internal skeleton with two leaf children, the tree changes iff the root was unresolved (children = none) and the appended entry matches both the root address (view.address entry.1 = key .ofInternal) and the root label (entry.2 = root). Hence live-target membership is necessary in general but not sufficient: a target response at a wrong address, or after the root is resolved, is invisible at depth one, while a matching entry at an unresolved root always changes the tree. This is the causal frontier behind online multi-checkpoint Merkle extraction for hash-based signatures.",
+  "novelty": "Upstream Evolution proves causality in one direction (a changing append has a live-target response) but never asks when one appended entry actually changes extraction or whether live-target membership is sufficient. This result closes the frontier: at depth one change holds iff the root was unresolved and the entry matches both root address and root label, so a target response at a wrong address or after resolution is provably invisible. No credited, locally merged or open/closed submission was found on this surface (searched 2026-12-26: GitHub PR search tree_ne_append_singleton 0, tree_append_singleton_eq_of_mem 0, StableAt 0; local submissions no tree_ne_append). Nearest are the merkle-resolver determination frontier (#4854, resolver determination from partial trees, different mechanism), hash-forest answer dependence (#4734) and chain-in cache extension (#4733), none classify one-entry extraction evolution.",
+  "prior_art": [
+    {
+      "reference": "VCVio pinned CryptoFoundations/MerkleTree/MultiExtractability/Evolution tree_ne_append_singleton_implies_response_mem_targets, tree_append_singleton_eq_of_mem (pinned upstream)",
+      "relationship": "Upstream proves the causal necessity direction; the depth-one iff, unresolved-root condition and wrong-address invisibility are proved here."
+    },
+    {
+      "reference": "post-quantum-signatures merkle-resolver-determination-exact-frontier (#4854, open)",
+      "relationship": "Nearest submission determines a child resolver from reconstructed partial trees; it does not classify when appending one log entry changes extraction."
+    }
+  ],
+  "research_direction": "Exact dependence of extracted Merkle partial trees on a single appended oracle log entry.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Prior-art search 2026-12-26: GitHub PR search (open and closed) tree_ne_append_singleton 0, tree_append_singleton_eq_of_mem 0, StableAt 0, commitmentQueryBudget 0 (but used in credited #4447, avoided); local pq-signatures submissions/artifacts no tree_ne_append result. Dead/occupied families avoided: batch-opening variants, addressed opening, XMSS authpath, FS-abort, Fischlin, textbook/upgrade/census/readout/promise/directional, merkle-resolver determination (#4854), hash-forest answer dependence (#4734), chain-in cache extension (#4733), sequential commitment budget (#4447 credited)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/merkle-extraction-one-entry-evolution-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/merkle-extraction-one-entry-evolution-exact-frontier.json --lean; locally the assembled source compiles under Lean 4.36.0 with --trust=0 against pinned VCVio and #print axioms Contribution.result is [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xe0c9fE1885867762E2B6DEdba9Da634B27e45F8c",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified that upstream one-entry causality has no sufficiency classification, proved the appended-children formula, and derived the depth-one unresolved-plus-address-plus-label iff with wrong-address invisibility."
+  },
+  "limitations": "Deterministic exact classification for the pinned abstract extractor semantics: it does not bound collision probability for a concrete hash, instantiate SPHINCS/XMSS parameters, or give byte/gas floors. The complete iff is at depth one; for deeper skeletons only causal necessity is claimed."
+}
