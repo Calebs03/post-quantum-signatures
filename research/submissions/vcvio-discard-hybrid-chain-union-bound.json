@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact union-charged hybrid bound of pinned VCVio exceptional-state discard: n-step chain pays union mass once, zero-mass equality, sharp Bool attainment",
+  "claim": "For a chain of continuations f 0, ..., f n after a common initial computation mx in a lawful EvalDistSemantics monad, where consecutive continuations have equal output laws almost everywhere outside exceptional sets bad i, the event probability of the first continuation exceeds that of the last by at most the mass of the UNION of the exceptional sets under the initial law, and symmetrically for the last over the first. The union charge is at most the usual hybrid sum of the individual exceptional masses, so both one-sided bounds also hold with the sum, and with n times epsilon when every exceptional mass is at most epsilon. If the union mass is zero the two endpoint output measures are exactly equal. The union charge is attained: for a uniform Bool initial draw, the identity continuation versus the constant-false continuation differ on the event {true} by exactly the mass 1/2 of the exceptional set {true}, strictly less than the doubled charge 1/2+1/2 that summing two copies of the same exceptional set would give, so overlapping exceptional sets are not double-counted.",
+  "novelty": "Upstream VCVio EvalDist/Monad/Discard.lean proves only the one-step replacement bound evalDist_bind_apply_le_of_discard for a single exceptional set. It states no multi-step hybrid chain bound, no union-versus-sum charging comparison, no zero-union-mass endpoint measure equality, no n-epsilon form, and no attainment example. The composed-object fact here is that an n-step chain pays the union mass once: overlapping exceptional sets are not double-counted, unlike the standard hybrid sum, and the charge is exact in the Bool example.",
+  "prior_art": [
+    {
+      "reference": "VCVio EvalDist/Monad/Discard.lean at pinned VCVio@de1c84d6 (evalDist_bind_apply_le_of_discard, one-step exceptional-state replacement bound)",
+      "relationship": "Pinned upstream layer composed here. Upstream bounds one replacement by one exceptional mass; the n-step chain bound charged by the union mass, the sum/n-epsilon corollaries, zero-mass endpoint equality and the sharp Bool attainment are not stated upstream."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #4316 (closed): MAC SUF = UF + same-message new-tag mass; PR #4652 (open) and #4494 (closed): DetSymmEncAlg IND$-CPA repeated-query frontier",
+      "relationship": "Nearest screened composed-game gap/repeat-query work, disjoint from this EvalDist exceptional-state hybrid chain bound; those families were screened dead and not rebuilt."
+    },
+    {
+      "reference": "Merged artifacts across tracks importing VCVio.OracleComp.Constructions.SampleableType.Measure (3 artifacts in local research ledgers)",
+      "relationship": "Hosted-olean evidence for the second import only; VCVio.EvalDist.Monad.Discard itself has no merged-artifact evidence and must be rechecked at submit time (rule 53)."
+    }
+  ],
+  "research_direction": "Hybrid arguments with exceptional bad events: exact union charging instead of summed bad-event masses for composed continuation replacements",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Screened 2026-12-26 behind credited DeferredSampling/ExpectedQueryCount/WeightedCap/MarkedReplies/reachableWhen/probe-eps/collisionPotential/sampleIID/LeakBound and in-judging phaseCell/checkProjector/pair-TV/AcceptedScan, avoiding merit-0 hook/trace/support/noninterference and the next17 screened-dead list: DetSymmEncAlg IND$-CPA repeat-query dead (open #4652, closed #4494), MacAlg UF/SUF gap dead (closed #4316, HashAndMac partition closed #4049). EvalDist Monad Discard is clean: credited ledger grep evalDist_bind_apply_le_of_discard/Discard-module 0 files, GitHub PR search evalDist_bind_apply_le_of_discard 0, 'exceptional states' 0, VCVio discard continuation 0, slug 0. Hosted-olean evidence: no merged artifact imports VCVio.EvalDist.Monad.Discard directly (unproven, recheck at submit, rule 53); second import SampleableType.Measure appears in 3 merged artifacts across tracks."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-discard-hybrid-chain-union-bound.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-discard-hybrid-chain-union-bound.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6609AC868d93152eFaF58DC94966b9c8dcee7554",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Union-charged hybrid bound for pinned VCVio exceptional-state discard: an n-step continuation chain is charged once by the mass of the union of its exceptional sets rather than the sum, in both directions, with the sum and n-epsilon corollaries, exact endpoint-measure equality at zero union mass, and a sharp uniform-Bool attainment example showing overlap is not double-counted. AI-assisted (Muse)."
+  },
+  "limitations": "Consecutive continuations must agree almost everywhere outside their exceptional sets and each continuation law must be measurable in the initial state, as upstream's one-step discard bound requires. The bound is one-sided per direction with the same union charge; no total-variation equality is stated for arbitrary chains, and sharpness is shown by the uniform-Bool identity-versus-constant example rather than for every chain."
+}
