@@ -1,0 +1,88 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Compile repeated EthLib validator requests into a root-consistent XMSS duty assignment with exact infeasibility",
+  "claim": "DutyPlan.result verifies an executable allocator on any native XmssSignerRun with an ordered duplicate-free duty roster, arbitrary per-duty leaf permissions and repeated requests for listed duties. Failure precludes any permitted assignment in release order with a unique signing root per assigned leaf. Success gives such an assignment, and requests sharing a leaf have equal duties, roots and native prover signatures.",
+  "novelty": "EthLib explicitly leaves the one-message-per-duty condition to the caller. The compiler checks root agreement by duty before allocating leaves. A greedy scan skips ineligible draws and accepts the earliest permitted leaf for each roster position. Completeness uses an exchange argument on subsequences. The native duty separation theorem then lifts consistency to every pair of requests including repeated deliveries.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Consensus/Proofs/XmssLeaves.lean#L177-L191",
+      "relationship": "States the one-message-per-duty qualification and supplies XmssDuty.leaf_ne."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3810",
+      "relationship": "Drawability of duty lists. Here one fixed release history must meet arbitrary permission sets and repeated request constraints."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2509",
+      "relationship": "Distinct leaves for distinct duties. Here a checked allocator establishes the assignment and handles same-duty signing roots."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4008",
+      "relationship": "My earlier receipt system caches replies across calls. This preflights an entire roster against a fixed run."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4736",
+      "relationship": "My earlier key partition routes sequential signing jobs. This selects a permitted subsequence of an existing release log."
+    }
+  ],
+  "research_direction": "Implementation correctness for the one-message-per-duty requirement in EthLib consensus",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Consensus/Proofs/XmssLeaves.lean#L177-L191",
+        "relationship": "States the one-message-per-duty qualification and supplies XmssDuty.leaf_ne.",
+        "title": "EthLib consensus XMSS duties",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3810",
+        "relationship": "Drawability of duty lists. Here one fixed release history must meet arbitrary permission sets and repeated request constraints.",
+        "title": "EthLib leanXMSS duty draws exact: distinct duties distinct leaves, repeated duty never draws twice from one run, drawable iff duplicate-free within 2^64",
+        "authors": [
+          "tahiyamabmud-creator"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2509",
+        "relationship": "Distinct leaves for distinct duties. Here a checked allocator establishes the assignment and handles same-duty signing roots.",
+        "title": "Pinned leanXMSS duty leaves exact: six duties drawn from one signer run sign at distinct leaves, each of some root",
+        "authors": [
+          "halihalibt"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4008",
+        "relationship": "My earlier receipt system caches replies across calls. This preflights an entire roster against a fixed run.",
+        "title": "Durable XMSS receipts refine EthLib signer runs and replay committed replies across arbitrary intervening requests",
+        "authors": [
+          "kirilaa"
+        ],
+        "priority_evidence": "Public before submission."
+      }
+    ],
+    "discovery_basis": "Compared the pinned one-message qualification with abstract drawability, duty separation and reply replay work."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/duty-allocation.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/duty-allocation.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex for kirilaa wrote the eligibility scan, conflict gate, allocation feasibility proof and native signing consistency theorem."
+  },
+  "limitations": "A single key, a fixed roster order, correctly tagged signing roots and one supplied signer run. All roster duties reserve a leaf even if not requested. The result is about messages at the signing-root interface. It does not compute consensus domains, validate source objects, establish root injectivity, or guarantee global consistency across separately compiled batches. Native XMSS (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (1556, N/A, N/A, N/A, N/A) per signature."
+}
