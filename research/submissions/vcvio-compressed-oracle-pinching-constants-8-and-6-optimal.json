@@ -1,0 +1,95 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio compressed-oracle constants are optimal: no c < 8 in Lemma 5.9 (pinching), no c < 6 for two labels or for projector commutators (formal)",
+  "claim": "PinchOptimal.result, over the pinned truncated compressed oracle (VCVio@de1c84d6, VCVio/Quantum/Oracle/Compressed/). Pinned notation: pi labels the databases; I = Database.instability pi t is its instability at query bound t (Definition 5.3 of ePrint 2025/2166); O = truncatedOracle X Y t; P_i = labelProjector projects on the databases of label i; pinch O = sum_i P_i O P_i. For every finite X, finite abelian group Y, labelling pi and t the pinned library proves:\n(U1) l2_opNorm_pinch_truncatedOracle_sub_sq_le_eight_mul: ||pinch O - O||^2 <= 8 I (Lemma 5.9 of the paper, there with 20);\n(U2) l2_opNorm_pinch_truncatedOracle_sub_sq_le_six_mul: the same with 6 if pi has at most two values;\n(U3) l2_opNorm_labelProjector_commutator_truncatedOracle_sq_le_six_mul: ||P_i O - O P_i||^2 <= 6 I for every label i.\nConsumers. U3 is the one-query step of the pinned recording bounds (ProjectorEvent.lean: a database event has final mass at most 6 q I w; VC/Proof/GoodEvent.lean). Credited records carry this 6 into bounds for leanSPHINCS and leanXMSS forgery targets: #1303 and #1302 (FORS), #1301 and #1165 (WOTS+C), #1306 (leanXMSS tree nodes).\nThis entry proves that none of the three constants can be lowered. The statement uses only pinned declarations and Mathlib; no definition of the artifact occurs in it.\nPart 1. For every real c < 8 the statement of U1 with c in place of 8 is false.\nPart 2, the witness, for every X, point x0, t >= 1 and set S of answers: label a database D by the content D x0 if it lies in S, and by one common label otherwise. (a) The instability is exactly |S|/|Y|. (b) If a character chi of Y is -1 on S and |S| = floor(2|Y|/9), written 9|S| <= 2|Y| < 9|S|+9, then ||pinch O - O||^2 >= (8 - 32/|Y|) |S|/|Y|. With U1 the ratio of the squared defect to the instability lies in [8 - 32/|Y|, 8] on this family. Bit strings Y = (Z/2)^(s+1) with chi(v) = (-1)^(v 0) have such S for every s.\nPart 3. For every real c < 6 the statement of U2 with c in place of 6 is false.\nPart 4. For every real c < 6 the statement of U3 with c in place of 6 is false.\nAlso compiled in the artifact, outside the root statement: cross_optimal. For every real c < 6 the pinned cross-block bound ||P_i O P_j||^2 <= 6 I (i != j; l2_opNorm_labelProjector_mul_truncatedOracle_mul_sq_le_six_mul) is false with c in place of 6. The pinned library derives U2 and U3 from it, and #665 applies it.\nHow. In the phase basis the defect restricts to the block of the empty database at the query (x0, chi), indexed by the content of the cell x0. Write m = |S|, N = |Y|, g = 6m/N - 9m^2/N^2, d = 3(m-1)/N. On the vector that is 1 on S and x m/N conj(2 - chi w) at w outside S, the Rayleigh quotient gives g + (x g + d)^2 <= ||pinch O - O||^2 (1 + x^2 g) for every real x. x = 3/4 with m = floor(2N/9) gives part 2 and part 1. m = 1, x = 0 gives 6/N - 9/N^2 at instability 1/N: part 3. Part 4 combines the pinned lower bound le_l2_opNorm_commutator_truncatedOracle_sq with V = 1 - 2P.",
+  "novelty": "Pinned CommutatorBound.lean: 'The constant `8` is optimal. This optimality is not formalized; the argument is as follows.' The table of pinned CommutatorSharp.lean lists it as 'on paper only'; the docstring of U1 says 'optimal (proved on paper)'. Pinned BinaryPartition.lean on the two-label 6: 'this consequence is not stated as a separate theorem'. For U3 and the cross blocks the pinned files state no optimality. Of the constants 24, 8 and 6 the pinned library formalizes optimality for 24 only. Upstream main (f245a817, 26 Dec 2026) carries the same sentences.\nParts 1 and 2 follow the sketch of the pinned doc (bit strings, answers with character value -1, each its own label, |S| near 2|Y|/9). New beyond the sketch: the machine-checked proof; the explicit rate 8 - 32/|Y| for every X, every t >= 1 and every Y with such a character, where the sketch takes a limit along bit strings with X a point and t = 1; the exact instability |S|/|Y|; the optimality statements as negations of the pinned theorems themselves.\nTrack screen, 26 Dec 2026 10:28 UTC, each term alone (pinch, CommutatorBound, CommutatorSharp, BinaryPartition, truncatedOracle, labelProjector, ProjectorEvent, instability, 2025/2166, six_mul, commutator, on paper only, not formalized): the 3,827 index verdicts in every status and the full text of the 835 files of the 426 undecided PR heads (to #5011). #5011 (no verdict), opened 26 Dec 2026, the day after this PR, proves the bound 6/N - 9/N^2 behind part 3 and nothing on the constant 8 or on U3. No other entry bounds a pinching defect, a cross block or a projector commutator of the compressed oracle from below, or proves 8 or 6 optimal. Nearest: #665, #1303, #1301 and #1306 feed exact instabilities into the constant-6 bounds and disclaim optimality of the result (#665: 'Sharpness is for instability, not the factor six.'); #4549 (credited) leaves the tightness of the commutator inequality with 24 open; #4683 (credited) compares the truncated and the full oracle.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/Oracle/Compressed/CommutatorBound.lean",
+      "relationship": "Pinned upstream: U1, the pinching bound with 8, and the phase-basis form of the oracle on which this proof computes one block. Its module doc (lines 41 to 51) sketches the optimality argument and says 'This optimality is not formalized'. Parts 1 and 2 formalize it and add the rate 8 - 32/|Y| for every X and t >= 1."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/Oracle/Compressed/BinaryPartition.lean",
+      "relationship": "Pinned upstream: the cross-block bound and U2, U3 derived from it, all with 6. Its module doc says of the two-label optimality: 'this consequence is not stated as a separate theorem'. Part 3 states and proves it; part 4 and cross_optimal do the same for U3 and the cross blocks, whose optimality the pinned files do not mention."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/Oracle/Compressed/CommutatorSharp.lean",
+      "relationship": "Pinned upstream: Theorem 5.4 with 24 and the formalized optimality of 24. Its table lists the optimality of the pinching 8 as 'on paper only' and of the two-label 6 as 'follows from formalized bounds'. Its lower bound le_l2_opNorm_commutator_truncatedOracle_sq is used in part 4 and cross_optimal; parts 1 to 3 do not use it."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/Oracle/Compressed/ProjectorEvent.lean",
+      "relationship": "Pinned upstream, the consumer of U3: sum_norm_labelProjector_mulVec_sq_le_six_mul_sq_sum_sqrt bounds the mass of a database event after q queries by 6 I (sum of sqrt m_j)^2 <= 6 q I w, 'so its constant is `6` for every labelling'. Part 4 shows that the 6 of its commutator step cannot be lowered for all labellings."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1303",
+      "relationship": "Credited (475, another wallet): recording bound choose(q,r)^2 (6p)^r for salted leanSPHINCS FORS, by U3 with an exact instability p. Its limitations: 'Exact instability does not assert optimality of the overall norm bound.' Part 4 settles the generic constant 6 inside that bound, not the bound itself. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1301",
+      "relationship": "Credited (325, another wallet): 'final winning mass is at most 6 q^2 K/|Y|' for adaptive leanXMSS WOTS+C targets, by the pinned ProjectorEvent bound. Its limitations: 'Exactness is for one-step instability, not optimal quantum success.' Same relation as #1303; #1306, #1302 and #1165 use the same constant. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/665",
+      "relationship": "Credited (225, another wallet): exact two-quota target instability, with the pinned cross-block bound (six times the instability). Its limitations: 'Sharpness is for instability, not the factor six.' cross_optimal, compiled in the artifact, shows that no factor below six holds for all labellings. Not a dependency."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/2166",
+      "relationship": "Chiesa, Di, Hu, Zheng: instability (Definition 5.3), Lemma 5.9 and Theorem 5.4. As the pinned docs report, the paper has the constants 20 and 80, the two-label 6 is the constant of Lemma 5.10 of Chiesa, Manohar, Spooner (TCC 2019), and the pinned library lowers 20 to 8 and 80 to 24. Read through the pinned docs only."
+    }
+  ],
+  "research_direction": "Tightness of the compressed-oracle recording constants behind the QROM bounds for leanSPHINCS and leanXMSS forgery targets",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/Oracle/Compressed/CommutatorBound.lean",
+        "title": "VCVio Quantum/Oracle/Compressed/CommutatorBound.lean at the Policy v7 pin de1c84d6, module doc, lines 41 to 51",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "The on-paper optimality argument for the constant 8 (witness family and the 2x2 matrix). This entry formalizes it; the test vector with x = 3/4, the rate 8 - 32/|Y|, the generality in X and t and the exact instability are worked out here.",
+        "priority_evidence": "Present in Verified-zkEVM/VCVio at the pinned commit de1c84d6a948a3f7f6b379d94dd4358904188b34."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/Oracle/Compressed/CommutatorSharp.lean",
+        "title": "VCVio Quantum/Oracle/Compressed/CommutatorSharp.lean at the Policy v7 pin de1c84d6",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "The lower bound le_l2_opNorm_commutator_truncatedOracle_sq (part 4 and cross_optimal), the bit-string character exists_addChar_eq_neg_one_bitString and the two-label witness labelling (parts 3 and 4), used unchanged.",
+        "priority_evidence": "Present in Verified-zkEVM/VCVio at the pinned commit de1c84d6a948a3f7f6b379d94dd4358904188b34."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2025/2166",
+        "title": "How to Prove Post-Quantum Security for Succinct Non-Interactive Reductions",
+        "authors": [
+          "Alessandro Chiesa",
+          "Zijing Di",
+          "Zihan Hu",
+          "Yuxi Zheng"
+        ],
+        "relationship": "Definition 5.3 (instability) and Lemma 5.9 (pinching; with the constant 20 according to the pinned doc). No text or proof is taken from the paper, which was read through the pinned docs only.",
+        "priority_evidence": "IACR ePrint 2025/2166."
+      }
+    ],
+    "discovery_basis": "Read the module docs of the pinned Compressed folder for statements marked as not formalized, found the sentence on the constant 8 and the table row 'on paper only', checked upstream main and its branches for a later proof, and searched the evidence index and the undecided pull requests as described in the novelty field before writing Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-compressed-oracle-pinching-constants-8-and-6-optimal.json",
+    "reproduce": "pnp check research/submissions/vcvio-compressed-oracle-pinching-constants-8-and-6-optimal.json --lean, or pnp preflight PR_NUMBER --wait, on the track's pinned Policy v7 verifier (image ba418ed1). Selected theorem PinchOptimal.result; imports VCVio.Quantum.Oracle.Compressed.CommutatorSharp, QuantumFoundations.MatrixMap.BlockNorm, Mathlib.Tactic; no dependencies. A local run of scripts/verify_full_lean.py (pnp da044c0f, policy 1a1c83a6) on the exact artifact bytes (sha256 3b6149e691fcab978fcebe39634d562d32b90eaee7c8e14c41778a2f052e42d7, 56,324 bytes) passed all six checkers: no sorry, axioms propext, Classical.choice, Quot.sound; rendered statement 31,834 bytes; intake probe at the default budget: 0 of 4 parts closed."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-fable-5-2",
+      "harness": "claude-code"
+    },
+    "contributions": "Stated, proved and checked by an AI coding agent (Claude Code, model claude-fable-5-2) working for the owner of the GitHub account brilliantnodes, who directed the work: the choice of the target, the statement, the block computation and the estimates, the prior-art search and the local six-checker run. The bounds U1 to U3, the instability, the oracle, the lower bound used in part 4 and the idea of the optimality argument are by the VCVio authors."
+  },
+  "limitations": "Optimality is of the constants in the pinned general statements: all labellings (for U2, all labellings with two values). It is not tightness for a particular labelling. For the labellings of #1303, #1301, #665 and the other recording records the norm may be far below 6 I, and their final bounds are not shown optimal. What follows is that those bounds cannot be improved by improving the generic constant.\nOne-query operator-norm statements only. Nothing is proved about the factors q or q^2 of the multi-query recording bounds, about a signature scheme, Keccak or a parameter set.\nThe counterexamples of parts 1, 3 and 4 have X a point and t = 1. Part 2 covers every X and t >= 1 but needs a character with value -1 on floor(2|Y|/9) answers; it exists for bit strings and for no group of odd order.\nThe rate 32/|Y| is not claimed sharp (at |S| = 2|Y|/9 exactly the same computation gives 24/|Y| to first order). The exact norm of the defect of the witness is not computed: the proof bounds it from below on one block.\nParts 3, 4 and cross_optimal are short consequences of bounds the pinned library formalizes, as its doc says for part 3; the new mathematics is in parts 1 and 2, and its idea is the sketch of the pinned doc.\nCompiled in the artifact but outside the root statement, for lack of statement bytes: cross_optimal, sharp_bound (the squared largest eigenvalue of [[0, sqrt g], [sqrt g, d]] is a lower bound), instability_decide (the instability of upstream's two-label witness is exactly 1/|Y|, which the pinned doc lists as not formalized), six_rate and proj_rate (6 - 9/|Y|).\nThe instability is the pinned one, for uniform answer measures; the counterexamples use the instance UniformAnswerMeasure.ofFiniteNonempty.\nThe artifact is larger than 32,768 bytes, so the chain carries its summary and hashes; the full source is the artifact file in the repository."
+}
