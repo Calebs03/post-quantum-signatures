@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact joint-hazard frontier of pinned VCVio IsPotentialStep: Pr[P]+Phi s <= E[Phi], family bounds, zero-slack equality iff",
+  "claim": "For a pinned VCVio handler so charging hazards P and Q to potentials Phi and Psi (IsPotentialStep), run adaptively from a clean state s where neither hazard holds, the firing probability plus the initial potential is at most the expected terminal potential: Pr[P] + Phi s <= E[Phi], strengthening upstream's Pr[P] <= E[Phi] which drops the initial potential. Jointly, Pr[P or Q] + Pr[P and Q] + Phi s + Psi s <= E[Phi] + E[Psi] by exact inclusion-exclusion, and for any finite family of charged hazards the sum of firing probabilities plus the sum of initial potentials, and likewise the probability that some hazard fires plus that sum, are at most the sum of expected terminal potentials. The credit expectation E[Phi + 1_{not P}] is monotone under sequential composition: extending the program by any continuation never lowers it, and it stays at least Phi s + 1. Shifting a potential by a constant K or scaling it by c >= 1 preserves the charging property and the strengthened bound in shifted/scaled form. Equality Pr[P] + Phi s = E[Phi] holds iff the credit expectation is exactly Phi s + 1, i.e. the potential slack is zero.",
+  "novelty": "Upstream ExpectedPotential.lean proves the credit expectation lower bound and Pr[P] <= E[Phi] from a clean start, dropping the initial potential. It states no initial-potential-strengthened bound, no two-hazard inclusion-exclusion joint bound, no finite-family sum/union bound, no sequential-composition monotonicity of credit, no shift/scale invariance of IsPotentialStep, and no zero-slack equality characterization. Key-function searches on the track return zero PRs (2026-12-26).",
+  "prior_art": [
+    {
+      "reference": "VCVio OracleComp/QueryTracking/RandomOracle/ExpectedPotential.lean at pinned VCVio@de1c84d6 (IsPotentialStep.expected_credit, IsPotentialStep.prEvent_le_expected, expected_credit_of_increments)",
+      "relationship": "Pinned upstream layer characterized here. Upstream gives the credit lower bound and the clean-start firing bound without the initial potential; the strengthened bound, joint/finite-family bounds, composition monotonicity, shift/scale invariance and equality characterization are not stated upstream."
+    },
+    {
+      "reference": "VCVio OracleComp/QueryTracking/RandomOracle/FreshAnswer.lean at pinned VCVio@de1c84d6 (IsPotentialStep structure: mono and step charging conditions)",
+      "relationship": "Defines the charging predicate used in the root statement; its scope note explicitly takes no union bound over several bad events, which the joint and finite-family parts here supply with initial potentials retained."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures merged artifacts importing VCVio.OracleComp.EvalDist.Sum (e.g. coin-leakage-suf-cma) and RandomOracle.CachePartial",
+      "relationship": "Transitive hosted-olean evidence for ExpectedPotential's public imports EvalDist.Sum and (via FreshAnswer) CachePartial only; ExpectedPotential.olean itself has no merged-artifact evidence and must be rechecked at submit time (rule 53)."
+    }
+  ],
+  "research_direction": "ROM/QROM hazard charging: exact expected-potential bounds for joint and finite families of bad events in adaptive oracle runs",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Screened 2026-12-26 behind credited DeferredSampling/ExpectedQueryCount/WeightedCap/MarkedReplies/reachableWhen/probe-eps/collisionPotential/sampleIID/LeakBound and in-judging phaseCell/checkProjector/pair-TV/AcceptedScan, avoiding merit-0 ObservationOracle/parallelStateT/hook (rules 57/58/60) and next17 screened-dead list: Pedersen occupied (closed #4280/#3894/#4220/#4146), Merkle-Damgard occupied (closed #4523/#3929/#3250), time-lock occupied (open #4702/#4828), KEM-DEM occupied (open #4657, closed #4353), HashAndMac/EncryptThenMac occupied (closed #4049/#4026), Fujisaki-Okamoto occupied (open #4669, closed #4282), UAKE occupied (closed #3827), Merkle multi-extractability occupied (closed #4447/#4281/#4201). ExpectedPotential/IsPotentialStep/expected_credit/FreshAnswer/prEvent_le_expected clean in credited ledger (0 files across five research ledgers) and GitHub open+closed+merged PR search (all zero; slug zero; 'joint hazard' potential zero; 'expected potential' 4 unrelated SUF-CMA/SM-rTCR, 'potential hazard' 2 unrelated). Hosted-olean evidence: no merged artifact imports ExpectedPotential or FreshAnswer directly; ExpectedPotential publicly imports FreshAnswer and EvalDist.Sum, the latter imported by merged pqsig artifacts (coin-leakage-suf-cma etc.), and FreshAnswer publicly imports CachePartial, imported by merged artifacts; module presence unproven and must be rechecked at submit (rule 53)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-expected-potential-joint-hazard-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-expected-potential-joint-hazard-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6609AC868d93152eFaF58DC94966b9c8dcee7554",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact quantitative joint-hazard frontier for pinned VCVio IsPotentialStep expected-potential charging: initial-potential-strengthened firing bound, two-hazard inclusion-exclusion bound, finite-family sum and union bounds, sequential-composition credit monotonicity, shift/scale invariance of charging, and zero-slack equality characterization. AI-assisted (Muse)."
+  },
+  "limitations": "Hazards must start clean (not P s, not Q s) for the firing bounds; potentials are ENNReal-valued and may be infinite, in which case bounds are vacuous but the equality characterization still holds as stated. The finite-family bound is over a Fintype index; no pathwise (per-run) potential bound is stated, only expectations over the adaptive run."
+}
