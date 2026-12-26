@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact frontier of pinned VCVio query-budget weakening: simulation iff weakening for every adversary, answerability essential",
+  "claim": "Directly over pinned VCVio@de1c84d6 OracleComp.IsQueryBound, the generic roll-budget automaton (canQuery, cost) behind the predicate, per-index and total ROM query budgets: on an answerable oracle spec (every answer type nonempty), a budget discipline weakens to another for every adversary program if and only if a simulation relation relates the initial budget states and, at every related pair, permits every query the source permits and stays related after both cost steps. Answerability is essential: over an empty-range oracle a target discipline permitting the first query and then moving to a state permitting nothing weakens the trivial discipline for every program, yet no simulation exists. This is the exact criterion for replacing one multi-coordinate (signing/hash) adversary budget discipline by a weaker one in a ROM signature reduction.",
+  "novelty": "Upstream VCVio proves only sufficient weakening routes for IsQueryBound (IsQueryBound.proj along a budget projection, IsQueryBoundP.proj, bind/seq composition), with no necessary condition and no analysis of the answerability hypothesis. This candidate proves the exact two-sided criterion: universal weakening over all adversary programs is equivalent to a step-preserving simulation between the budget automata, by induction one way and by testing the weakening relation itself with one-query and query-prefixed programs the other way. The nonempty-answer hypothesis cannot be dropped: with an empty answer type the structural bound sees only the first query prefix, so weakening can hold while every simulation is destroyed by the first cost step.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/VCVio QueryBound/Basic at de1c84d6 (VCVio/OracleComp/QueryTracking/QueryBound/Basic.lean)",
+      "relationship": "Pinned IsQueryBound roll-budget automaton and its sufficient weakening routes (IsQueryBound.proj, isQueryBound_bind) the root statement anchors in; upstream states no necessary-and-sufficient weakening criterion and no empty-range divergence for the generic automaton."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures research artifact query-bound-predicate-budget-implication-frontier (merged)",
+      "relationship": "Closest neighbour by module: predicate-targeted IsQueryBoundP implication iff predicate containment plus budget order, disjunction budgets not decomposing. Different pinned declaration (IsQueryBoundP scalar budgets vs generic IsQueryBound automata) and different frontier (budget implication vs simulation-iff-weakening); its merged artifact evidences the same import VCVio.OracleComp.QueryTracking.QueryBound.Basic in the verifier mirror."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures closed invalid PR #4660 vcvio-perindex-query-budget-dynamic-count-frontier",
+      "relationship": "Per-index structural budget iff every counted run respects it, answerability essential, over IsPerIndexQueryBound/countingOracle.simulate; closed invalid 2026-12-26 (untrusted congr_simp from simp on the upstream def, never reached merit). Different declaration and frontier (per-index dynamic counting vs generic budget-automaton simulation weakening over IsQueryBound); only the sharpness pattern (empty-range witness) is shared, and this candidate's source uses no simp."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #4445 vcvio-expected-query-budget-pathwise-iff-frontier (merged & credited 225)",
+      "relationship": "Pathwise charged-query bound iff expected bound under every handler, over expectedSimulatedQueryCount/IsQueryBoundP. Different accounting object (expectation vs budget-automaton weakening) and different pinned declarations."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures closed PR #4374 query-bound exact frontier: predicate/budget implication iff containment plus budget order",
+      "relationship": "Scalar predicate-budget implication frontier over IsQueryBoundP. No generic budget automata, no simulation relation, no universal-weakening criterion."
+    }
+  ],
+  "research_direction": "VCVio ROM query-budget accounting: exact weakening criterion for generic budget automata",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/QueryBound/Basic.lean",
+        "title": "VCVio.OracleComp.QueryTracking.QueryBound.Basic at de1c84d6 (IsQueryBound, IsQueryBound.proj)",
+        "relationship": "Pinned declarations the root statement constrains and applies; the local VCVio package is exactly this commit, so the local true compile is against the pinned declarations.",
+        "priority_evidence": "post-quantum-signatures open-policy.json Policy v7 library table pins VCVio@de1c84d6; objective territory (3) ROM/QROM unforgeability and query bounds for signature schemes.",
+        "authors": [
+          "Devon Tuma",
+          "Alexander Hicks"
+        ]
+      }
+    ],
+    "discovery_basis": "Dedup 2026-12-25 incl. closed PR search: canQuery 0, IsRollBound 0, IsQueryBound.proj 0, simulation relation 0, budget simulation/weakening/automaton no same statement, answerability only #4660 (disclosed, per-index counting, since closed invalid), IsQueryBound only closed #3492/#473/#532 unrelated; research slug scan 1438 slugs: simulation/weakening/automat/canquery 0, query-bound only query-bound-predicate-budget-implication-frontier merged (disclosed) and itsr-query-bounded-random-oracle-randomized-keys. Saturated families avoided: withProgramming closed #3969/#3471, hiddenReadMany closed #4455, hasMatch closed #4200 + open #4507, DeferredSampling closed #3531 + open #4640, capCompOpt merged #3862. No bricks path."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-query-budget-simulation-weakening-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-query-budget-simulation-weakening-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2D6BDce3D4d0Dd07e9A4680180B24F7eD887116a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the exact weakening criterion for the pinned VCVio generic query-budget automaton IsQueryBound (simulation iff weakening for every adversary program on answerable specs) and an empty-range counterexample showing answerability is essential, since the structural bound then sees only the first query prefix while a simulation must survive the cost step."
+  },
+  "limitations": "The criterion is for structural (pathwise) budget disciplines on a fixed oracle spec; it does not address expected counts, weighted-cost caps, or weakening across different specs/handlers, and the sharpness witness is the empty-range case only."
+}
