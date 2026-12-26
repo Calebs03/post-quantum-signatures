@@ -1,0 +1,108 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Tighter GPV (Falcon-type) EUF-CMA bound over pinned VCVio: sampler guessing loss paid once, not qSign+qHash+1 times; salt term linear in hash queries (formal)",
+  "claim": "GpvSharp.result, over the pinned GPV development (VCVio@de1c84d6, VCVio/CryptoFoundations/GPVHashAndSign/). GPVHashAndSign psf hr M Salt is the salted hash-and-sign signature of Gentry, Peikert and Vaikuntanathan over a preimage sampleable function psf, in the random-oracle model; Falcon is of this type. Pinned AppendQuery.lean calls two theorems 'the public endpoints of the GPV development: they are the statements a scheme instantiation should consume'. Let adv make at most qSign signing and qHash hash queries, B and R be the pinned collision and programmed-preimage reductions built from appendForgeQuery adv, eps = trapdoorGuessingProbability (the largest pointwise mass of the trapdoor sampler at an honest key), Q = qSign+qHash+1 and C = collisionBound Salt qSign (qHash+1) = Q^2/(2|Salt|). Under sampler correctness at honest keys and the GPV regularity equation the pinned endpoints are:\n(E1) euf_cma_split_bound_of_queryBound: Adv(adv) <= Adv_coll(B) + Q Adv_pp(R) + C;\n(E2) euf_cma_collision_bound_of_queryBound: Adv(adv) <= Adv_coll(B) + Q eps + C.\nWrite U = sum over j < qSign of (qHash+1+j)/|Salt|.\nPart 1. Under exactly the hypotheses of E1 and E2, for every adv within the query bound, with the same B and R:\n(a) Adv(adv) <= Adv_coll(B) + eps + U;\n(b) Adv(adv) <= Adv_coll(B) + Q Adv_pp(R) + U.\n(a) has the guessing probability once where E2 has it Q times; both have U in place of the birthday form C.\nPart 2. U = qSign (qSign + 2 qHash + 1)/(2|Salt|), linear in qHash, and for all a, e in [0, infinity]: a + e + U <= a + Q e + C. So (a) is never weaker than E2.\nPart 3, a salt of 320 bits (|Salt| = 2^320). If qSign <= 2^64 and Q <= 2^128 then U <= 2^-128. If Q >= 2^128 then C >= 2^-65.\nConsumer. Pinned LatticeCrypto/Falcon/Security.lean: falconSignatureAlg 'is the GPV hash-and-sign construction instantiated with `falconPSF`', and E1, E2 'would bound its unforgeability advantage once their hypotheses are discharged for `falconPSF`'. The pinned Falcon salt has 40 bytes. An instantiation that consumes (a) instead of E2 gets, at 2^64 signatures and 2^128 hash queries, a salt term of at most 2^-128 where E2 has at least 2^-65, and loses no query factor on its sampler's min-entropy.\nNo definition of the artifact occurs in the statement (one `let` names the pinned scheme term).\nHow. Salt term: the pinned core gpv_orig_flag_le_collisionBound_aux already bounds the collision flag by the running sum; the pinned steps after it are proved again with the sum. Guessing term: for each slot j, pinned trap_freshSig_le_winnerSlot_deferred bounds the exact-match mass at slot j by the chance that a trapdoor sample drawn after the run equals the forged preimage, on the event that the forged point was programmed at slot j. The pinned proof pays for one uniformly guessed slot, which costs the factor. Here the slots are added up: the forged point was programmed at one slot only, so the total is at most the largest pointwise sampler mass, once.",
+  "novelty": "Pinned GPVHashAndSign.lean (module doc) says that the closed form is looser than the union sum by the qHash^2/2 term, 'which dominates when' qHash is much larger than qSign; only the inductive core states the sum. Pinned Security.lean on the split bound: 'with the explicit multi-target factor `qSign + qHash`' and 'It is the most honest generic statement available from the current API, before any additional PSF-specific min-entropy lemma collapses the exact-match branch into the collision branch.' Part 1(a) removes the factor with no PSF-specific lemma and no new hypothesis.\nCredited #4309: 'the headline GPV bound charges that guessing probability times the query budget'; its own value 'does not by itself restate the GPV EUF-CMA bound with the sharper term substituted'.\nUpstream past the pin, 26 Dec 2026 09:14 UTC: main f245a817 and all 808 branch heads of Verified-zkEVM/VCVio keep the factor in every version of the endpoint files and the closed form in collisionBound.\nTrack screen, 26 Dec 2026 09:13 UTC, each term alone (GPV, euf_cma_{collision,split}_bound, trapdoorGuessingProbability, multi-target, collisionBound, salt collision, programmed preimage, hash-and-sign, Falcon, union bound, min-entropy, appendForgeQuery, reservoir): 3,813 verdicts of the evidence index in every status and the full text of the 841 record and artifact files added by the 429 undecided PR heads (to #5000, with this entry's own). No other entry proves a bound on the GPV EUF-CMA advantage. Nearest: #4750 (credited 225, 26 Dec 2026) computes the exact collision probability of the abstract salt hop and says 'the end-to-end GPV advantage bound is improved only through these hop statements'; its closed form of the hop sum is the arithmetic of part 2. Open #4888 (law of the pinned reservoir winner, the guessed slot behind the factor; 1(a) does not use it) and open #4890 (completeness error) bound no advantage. #4483, #4309, #3968, #3718 (credited) price single experiments of the proof.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/GPVHashAndSign/AppendQuery.lean",
+      "relationship": "Pinned upstream: the public endpoints E1 (line 328) and E2 (line 371), the compiler appendForgeQuery and its lemmas, used unchanged. Part 1 proves E2 with the guessing probability once and both endpoints with the union sum, for the same adversaries, hypotheses and reductions."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/GPVHashAndSign/Security.lean",
+      "relationship": "Pinned upstream: euf_cma_split_bound and euf_cma_collision_bound, whose docs name 'the explicit multi-target factor `qSign + qHash`' and call the split form 'the most honest generic statement available from the current API'. Their proofs are followed for the salt term; the factor is avoided by another route."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/GPVHashAndSign/TrapProjection.lean",
+      "relationship": "Pinned upstream: trap_freshSig_le_winnerSlot_deferred (line 729), the per-slot deferred-sample bound, with the index partition of TrapCount.lean. The pinned Reservoir.lean combines it with a uniformly guessed slot ('The multi-target factor `qSign + qHash` pays the guessing loss'). Here the slots are summed instead."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/GPVHashAndSign/FlagHandlers.lean",
+      "relationship": "Pinned upstream: gpv_orig_flag_le_collisionBound_aux (line 569) bounds the collision flag by the running sum; the next pinned lemma relaxes it to collisionBound by sum_range_div_card_le_collisionBound (CollisionTelescope.lean), and every later statement keeps the closed form."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/LatticeCrypto/Falcon/Security.lean",
+      "relationship": "Pinned upstream, the consumer: names E1 and E2 as the bounds for falconSignatureAlg and lists their hypotheses as not discharged for falconPSF. It is not part of the track's checked build, so the entry does not import it; the salt size 2^320 of part 3 is the 40-byte salt of the pinned Falcon scheme."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4309",
+      "relationship": "Credited (475, another wallet): exact optimal value of the single-target programmed-preimage experiment. Its limitations: 'it does not by itself restate the GPV EUF-CMA bound with the sharper term substituted'. Part 1 is an end-to-end restatement, with the worst-case guessing probability and no factor; it does not use #4309's average value. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4750",
+      "relationship": "Credited (225 points, 26 Dec 2026, another wallet): exact law and supremum of the abstract salt-collision hop (saltSeq), collisionBound never attained. Its limitations: 'the end-to-end GPV advantage bound is improved only through these hop statements'. Part 1 is that end-to-end bound and does not use #4750; the closed form in part 2 is the same elementary arithmetic. Not a dependency."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2024/1769",
+      "relationship": "Fouque, Gajland, de Groote, Janneck, Kiltz, A Closer Look at Falcon: Theorem 1, as the pinned docs report it, has the salt-collision term Q_s (C_s + Q_H)/2^k. Part 1 brings the formal endpoints to that shape. The Renyi terms of that theorem are not treated. Read through the pinned docs only."
+    }
+  ],
+  "research_direction": "Tighter random-oracle security reduction for GPV hash-and-sign signatures (Falcon type): the loss terms of the pinned VCVio EUF-CMA endpoints",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/GPVHashAndSign/AppendQuery.lean",
+        "title": "VCVio CryptoFoundations/GPVHashAndSign/AppendQuery.lean at the Policy v7 pin de1c84d6",
+        "authors": [
+          "Oleksandr Vovkotrub"
+        ],
+        "relationship": "The two public endpoints that are sharpened, and the query-append compiler with its advantage, query-bound and forged-point lemmas, used unchanged.",
+        "priority_evidence": "Present in Verified-zkEVM/VCVio at the pinned commit de1c84d6a948a3f7f6b379d94dd4358904188b34."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/GPVHashAndSign/TrapProjection.lean",
+        "title": "VCVio CryptoFoundations/GPVHashAndSign (TrapProjection, TrapCount, VerificationBridge, GameIdentification, FlagHandlers, Security, MinEntropy, Reduction) at the Policy v7 pin de1c84d6",
+        "authors": [
+          "Quang Dao",
+          "Oleksandr Vovkotrub"
+        ],
+        "relationship": "The games, reductions, the collision-flag telescope with the running sum, the identical-until-bad coupling, the per-slot deferred-sample bound and the index partition, used unchanged. The pinned proofs of the per-key hop, the key-generation average and the split bound are followed with the union sum in place of the closed form.",
+        "priority_evidence": "Present in Verified-zkEVM/VCVio at the pinned commit de1c84d6a948a3f7f6b379d94dd4358904188b34."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2024/1769",
+        "title": "A Closer Look at Falcon",
+        "authors": [
+          "Pierre-Alain Fouque",
+          "Phillip Gajland",
+          "Hubert de Groote",
+          "Jonas Janneck",
+          "Eike Kiltz"
+        ],
+        "relationship": "Theorem 1 as reported by the pinned docs: the salt-collision term Q_s (C_s + Q_H)/2^k, linear in the hash queries. No text or proof is taken from the paper, which was read through the pinned docs only.",
+        "priority_evidence": "IACR ePrint 2024/1769."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2007/432",
+        "title": "Trapdoors for Hard Lattices and New Cryptographic Constructions (STOC 2008)",
+        "authors": [
+          "Craig Gentry",
+          "Chris Peikert",
+          "Vinod Vaikuntanathan"
+        ],
+        "relationship": "The hash-and-sign scheme and its proof idea (Propositions 6.1 and 6.2 as cited by the pinned docs): a forgery either gives a collision or reproduces a hidden preimage, which the sampler's min-entropy prices. Read through the pinned docs only.",
+        "priority_evidence": "IACR ePrint 2007/432; STOC 2008."
+      }
+    ],
+    "discovery_basis": "Read the module docs of the pinned GPVHashAndSign folder for stated slack, found the sentence on the closed form and the sentences on the multi-target factor, checked upstream main and all its branch heads for a later sharpening, and searched the evidence index and the undecided pull requests as described in the novelty field before writing Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-gpv-euf-cma-endpoints-single-guessing-term-union-salt-sum.json",
+    "reproduce": "pnp check research/submissions/vcvio-gpv-euf-cma-endpoints-single-guessing-term-union-salt-sum.json --lean, or pnp preflight PR_NUMBER --wait, on the track's pinned Policy v7 verifier (image ba418ed1). Selected theorem GpvSharp.result; imports VCVio.CryptoFoundations.GPVHashAndSign, Mathlib.Tactic; no dependencies. A local run of scripts/verify_full_lean.py (pnp da044c0f, policy 1a1c83a6) on the exact artifact bytes (sha256 46ed79f6cb102d1bf6b3f5999288f1b183537977abf2b8219fb87b45aa9ae1c7, 49,082 bytes) passed all six checkers: no sorry, axioms propext, Classical.choice, Quot.sound; rendered statement 31,130 bytes; intake probe at the default budget: 0 of 3 parts closed."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-fable-5-2",
+      "harness": "claude-code"
+    },
+    "contributions": "Stated, proved and checked by an AI coding agent (Claude Code, model claude-fable-5-2) working for the owner of the GitHub account brilliantnodes, who directed the work: the choice of the target, the statement, the summation over slots, the re-run of the salt chain, the prior-art search and the local six-checker run. The scheme, the games, the reductions, the endpoints and every lemma named as pinned are by the VCVio authors."
+  },
+  "limitations": "Upper bounds only. No matching attack is proved, so (a) and (b) are not shown tight; U is an upper bound on the salt-collision mass (its exact value at the hop level is the subject of #4750).\nThe hypotheses are those of the pinned endpoints: sampler correctness at honest keys and the regularity equation. The pinned Falcon file says they are not discharged for falconPSF, that CorrectAt 'is not expected to hold for `falconPSF` as defined', and that no lemma links the collision term to SIS. This entry discharges none of them, so it gives no unconditional Falcon bound. Part 3 is arithmetic on the salt term at Falcon's salt size.\nClassical random-oracle model. No QROM statement, no finite-precision (Renyi) terms.\nIn (b) the factor qSign+qHash+1 stays, because that statement is about the advantage of the pinned single-target reduction R. (a) avoids R and bounds the exact-match branch directly.\neps is the worst case over honest keys and targets; the average over keys, or the posterior value of #4309, is not substituted.\nThe one extra hash query (qHash+1) is the pinned compiler's.\nPart 2 is elementary: the closed form is a Gauss sum, the comparison uses the pinned sum_range_div_card_le_collisionBound. The gap identity collisionBound - U = ((qHash+1)^2 + qSign)/(2|Salt|) is not in the statement.\nThe salt and exact-match steps re-run pinned proofs with a changed term; the lemmas that carry them are the VCVio authors'. New here: the summation over slots, the two end-to-end statements and their assembly.\nThe artifact is larger than 32,768 bytes, so the chain carries its summary and hashes; the full source is the artifact file in the repository."
+}
