@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact quantitative expected-charge frontier of pinned VCVio Rewinding.runCharged: sharp a/b sandwich, constant-cost affine law, cost additivity, zero dichotomy",
+  "claim": "For the pinned VCVio charged-rerun run Rewinding.runCharged alg f cost s of a black-box algorithm against a fixed answer table f, with expected accumulated charge Rewinding.expectedCalls, constant per-rerun cost c gives expected charge exactly s + c times the expected number of reruns. For arbitrary cost, expected charge is sandwiched between a times and b times the expected rerun count whenever a <= cost q <= b for every input q, and both constants are sharp because constant cost attains them. Expected charge is monotone in the cost function, additive over pointwise sums of cost functions, and affine in the initial counter with slope exactly 1. When every rerun costs at least 1 and at most b, expected charge is 0 iff the expected rerun count is 0. The counter tail obeys the exact Markov bound t * Pr[charge >= t] <= expected charge for every t.",
+  "novelty": "Upstream Rewinding/Cost.lean defines charged/runCharged and proves only the one-sided bound expected charge <= c * expected reruns (and finder corollaries c*T). It states no lower bound, no constant-cost exact affine law showing the constants are sharp, no cost monotonicity or pointwise additivity, no initial-counter affinity, no zero-charge dichotomy, and no counter-tail bound. The sharp two-sided sandwich with exact attainment at constant cost, plus additivity over cost decompositions, is a quantitative divergence not stated upstream. Key-function searches on the track return zero PRs (2026-12-26).",
+  "prior_art": [
+    {
+      "reference": "VCVio CryptoFoundations/Rewinding/Cost.lean at pinned VCVio@de1c84d6 (charged, runCharged, expectedCalls_runCharged_le, IsFinder.expectedCalls_runCharged_le)",
+      "relationship": "Pinned upstream layer characterized here. Upstream gives the charged-rerun definition and the one-sided expected-charge upper bound; the exact constant-cost affine law, sharp lower bound, monotonicity, additivity, zero dichotomy and Markov tail are not stated upstream."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #4335 (closed): threshold knowledge error optimal for black-box tree finders",
+      "relationship": "Nearest screened rewinding/finder work: that concerns threshold-finder knowledge-error floors, disjoint from this charged-rerun expected-charge sandwich over a fixed answer table."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures merged artifacts: none import VCVio.CryptoFoundations.Rewinding.Cost or any Rewinding module (ledger grep 2026-12-26)",
+      "relationship": "Hosted-olean presence of Rewinding.Cost is unproven and must be rechecked at submit time (rule 53)."
+    }
+  ],
+  "research_direction": "Rewinding extraction cost: exact expected-charge laws for charged reruns of black-box finders against a fixed answer table",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Screened candidate families 2026-12-26 behind credited DeferredSampling/ExpectedQueryCount/WeightedCap/MarkedReplies/reachableWhen/probe-eps/collisionPotential/sampleIID/LeakBound and in-judging phaseCell/checkProjector/pair-TV/AcceptedScan, avoiding merit-0 hook/trace/support/noninterference (rules 57/58/60) and oracle-query scan territory: IndexedChain occupied (open #4799, closed #3186/#4377/#2960/#2917), MerkleDamgard occupied (closed #4523/#3929/#3250), RadixEncoding occupied (closed #4376/#3727/#4024), KeyedHash covering occupied (17 PRs incl. closed #4173 saturating-list, #3136 coverage bridge, #2563/#4534 targetCoverBound tightness), TimeLockPuzzle occupied (open #4828/#4702). Rewinding charged reruns clean: GitHub PR search runCharged 0, 'charged rerun' 0, IsFinder 0, expectedCalls 0, costAdapter 0, 'rerun cost' 0, slug 0; 'rewinding cost' 1 closed #4335 threshold-finder knowledge error (different family); credited ledger grep runCharged/expectedCalls 0 files. Hosted-olean evidence: no merged artifact imports VCVio.CryptoFoundations.Rewinding.Cost or any Rewinding module, so module presence is unproven and must be rechecked at submit (rule 53, same status as AcceptedScan reserve at build time)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-charged-rerun-expected-charge-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-charged-rerun-expected-charge-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6609AC868d93152eFaF58DC94966b9c8dcee7554",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact quantitative expected-charge frontier for pinned VCVio Rewinding.runCharged/expectedCalls: constant-cost affine law, sharp two-sided a/b sandwich against expected rerun count, cost monotonicity, pointwise cost additivity, initial-counter affinity, zero-charge iff zero-reruns dichotomy under 1<=cost<=b, and Markov counter-tail bound. AI-assisted (Muse)."
+  },
+  "limitations": "The answer table f and cost function are fixed; randomly drawn tables and adaptive cost reporting are covered only through the costAdapter identification upstream, not restated here. The zero-charge dichotomy needs both 1 <= cost and a uniform upper bound b. The Markov bound is stated for the counter marginal measure, not as a ratio bound."
+}
